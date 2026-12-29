@@ -52,3 +52,13 @@ Map tiles © OpenStreetMap contributors.
 4. Confirm real fixed-departure dates (Ramadan / Eid / September festival).
 5. Replace medallion placeholders with licensed/own photographs of the Riwgari, Faghnawi, Ramitani, Sammasi and Kulal shrines; verify exact shrine coordinates on the ground.
 6. Custom domain, analytics, privacy/terms pages; later languages: Urdu, Persian, Arabic.
+
+## Enrichment (2026-12-29)
+
+- `assets/enrich.js`: per-pir history, works/teachings and reported sayings in all
+  five languages, silsila timeline on the Introduction page, Sources section in
+  About, expanded Today's Wisdom pool (28 sayings per language), and additional
+  credited Wikimedia Commons photographs (pir pages + gallery).
+- Sayings are reported sayings from named later sources, not verbatim records;
+  contested dates are flagged on the pir pages and timeline.
+- Shrines still without a licensed Commons photograph (Faghnawi, Ramitani, Sammasi) keep the medallion placeholder — no substitute images.

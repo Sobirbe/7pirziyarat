@@ -6,7 +6,8 @@ let failures = 0;
 function ok(cond, msg){ console.log((cond?"PASS":"FAIL")+"  "+msg); if(!cond) failures++; }
 
 const dataSrc = fs.readFileSync(path.join(root,"assets/data.js"),"utf8");
-const {SITE, I18N} = eval(dataSrc + "\n;({SITE, I18N})");
+const enrichSrc = fs.readFileSync(path.join(root,"assets/enrich.js"),"utf8");
+const {SITE, I18N, ENRICH} = eval(dataSrc + "\n" + enrichSrc + "\n;({SITE, I18N, ENRICH})");
 const langs = ["en","id","tr","ru","uz"];
 
 ok(JSON.stringify(Object.keys(I18N).sort())===JSON.stringify([...langs].sort()), "five languages present: "+Object.keys(I18N).join(","));
@@ -43,18 +44,46 @@ SITE.pirs.forEach((p,i)=>{
   ok(typeof p.lat==="number" && typeof p.lng==="number", "pir "+(i+1)+" coordinates present");
   if (p.img) ok(p.img.includes("wikimedia.org") && !!p.credit, "pir "+(i+1)+" image is Commons with credit");
 });
-SITE.gallery.forEach((g,i)=>{
+const allGallery = SITE.gallery.concat(ENRICH.galleryExtra);
+ok(allGallery.length>=20, "gallery photos >=20 ("+allGallery.length+")");
+allGallery.forEach((g,i)=>{
   ok(g.img.includes("wikimedia.org") && !!g.credit, "gallery "+i+" Commons image with credit");
 });
-const allText = ["index.html","assets/app.js","assets/data.js","assets/style.css","README.md"]
+const allText = ["index.html","assets/app.js","assets/data.js","assets/enrich.js","assets/style.css","README.md"]
   .map(f=>fs.existsSync(path.join(root,f))?fs.readFileSync(path.join(root,f),"utf8"):"").join("\n");
-["index.html","assets/style.css","assets/data.js","assets/app.js","README.md",".nojekyll"].forEach(f=>{
+["index.html","assets/style.css","assets/data.js","assets/enrich.js","assets/app.js","README.md",".nojekyll"].forEach(f=>{
   ok(fs.existsSync(path.join(root,f)), "file exists: "+f);
 });
 ok(!/licence no\.|license no\.|licence number: \d|★|rating of \d|5 stars/i.test(allText), "no invented licence number or star rating");
 ok(!/Sobir|Shukurov/i.test(allText), "no personal author name");
 ok(allText.includes("$199") && allText.includes("$399"), "anchor prices $199 / $399 present");
 ok(!fs.existsSync(path.join(root,".github")), "no .github workflow directory");
+
+// --- enrichment invariants ---
+const ebase = keyPaths(ENRICH.i18n.en,"").sort().join("\n");
+langs.slice(1).forEach(l=>{
+  const kp = keyPaths(ENRICH.i18n[l],"").sort().join("\n");
+  ok(kp===ebase, "enrich dictionary keys match en: "+l);
+  ok(!kp.includes("EMPTY"), "enrich no empty strings: "+l);
+});
+langs.forEach(l=>{
+  const e = ENRICH.i18n[l];
+  ok(e.pirExtra.length===7, "enrich seven pir extras: "+l);
+  ok(e.pirExtra.every(p=>p.history.length===2 && p.works.length>80 && p.sayings.length>=2), "enrich pir history/works/sayings: "+l);
+  ok(I18N[l].wisdom.length + e.wisdomExtra.length >= 25, "wisdom pool >=25: "+l+" ("+(I18N[l].wisdom.length+e.wisdomExtra.length)+")");
+  ok(e.timeline.length===7, "timeline seven rows: "+l);
+  ok(e.sources.length>=8, "sources listed: "+l);
+});
+let pirPhotoCount = 0;
+SITE.pirs.forEach(p=>{
+  const photos = ENRICH.photos[p.id] || [];
+  pirPhotoCount += photos.length;
+  photos.forEach((ph,i)=> ok(ph.img.includes("wikimedia.org") && !!ph.credit && /CC|Public domain/i.test(ph.credit), "pir photo credit "+p.id+" "+i));
+});
+ok(pirPhotoCount>=8, "pir-page photos >=8 ("+pirPhotoCount+")");
+ok(!/three visits[^"]*(equal|equals)[^"]*hajj/i.test(allText.replace(/three visits[^"]*hajj[^"]*(not doctrine|folk belief)[^"]*/gi,"")), "no 3-visits-equals-Hajj doctrine claim");
+const uzText = JSON.stringify(ENRICH.i18n.uz);
+ok(!/o'|g'|sh|ch/i.test(uzText.replace(/shahizinda|chorminor/g,"")), "uzbek enrich latest orthography (no o'/g'/sh/ch)");
 let total=0;
 (function walk(d){ fs.readdirSync(d,{withFileTypes:true}).forEach(e=>{
   const p=path.join(d,e.name);

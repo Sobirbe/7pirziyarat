@@ -4,12 +4,16 @@ const SITE = {
   pirs: [
     {id:"ghijduvani", lat:40.10312, lng:64.67733, approx:false, distKm:50,
      img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Ulugh-Beg_madrasah_in_Gijduvan.JPG/960px-Ulugh-Beg_madrasah_in_Gijduvan.JPG",
-     credit:"Alaexis, CC BY-SA, Wikimedia Commons", creditUrl:"https://commons.wikimedia.org/wiki/File:Ulugh-Beg_madrasah_in_Gijduvan.JPG"},
-    {id:"riwgari", lat:40.117, lng:64.500, approx:true, distKm:45, img:null},
+     credit:"Alaexis, CC BY-SA 2.5, Wikimedia Commons", creditUrl:"https://commons.wikimedia.org/wiki/File:Ulugh-Beg_madrasah_in_Gijduvan.JPG"},
+    {id:"riwgari", lat:40.117, lng:64.500, approx:true, distKm:45,
+     img:"https://upload.wikimedia.org/wikipedia/commons/0/07/Xoja_Orif_Ar-Revgari_majmuasi.jpg",
+     credit:"Ibrohimova Muhlisa, CC0, Wikimedia Commons", creditUrl:"https://commons.wikimedia.org/wiki/File:Xoja_Orif_Ar-Revgari_majmuasi.jpg"},
     {id:"faghnawi", lat:40.020, lng:64.520, approx:true, distKm:38, img:null},
     {id:"ramitani", lat:39.932, lng:64.384, approx:true, distKm:32, img:null},
     {id:"sammasi", lat:39.870, lng:64.330, approx:true, distKm:27, img:null},
-    {id:"kulal", lat:39.773294, lng:64.57083, approx:false, distKm:13, img:null},
+    {id:"kulal", lat:39.773294, lng:64.57083, approx:false, distKm:13,
+     img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Sayyid_Amir_Kulol_Maqbarasi_01.jpg/960px-Sayyid_Amir_Kulol_Maqbarasi_01.jpg",
+     credit:"Panpanchik, CC BY-SA 4.0, Wikimedia Commons", creditUrl:"https://commons.wikimedia.org/wiki/File:Sayyid_Amir_Kulol_Maqbarasi_01.jpg"},
     {id:"naqshband", lat:39.802148, lng:64.537316, approx:false, distKm:12,
      img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Bahoutdin_Architectural_Complex_02.jpg/960px-Bahoutdin_Architectural_Complex_02.jpg",
      credit:"Bgag, CC0, Wikimedia Commons", creditUrl:"https://commons.wikimedia.org/wiki/File:Bahoutdin_Architectural_Complex_02.jpg"}
@@ -24,7 +28,7 @@ const SITE = {
     {id:"full", priceKey:"full"}
   ],
   gallery: [
-    {cat:"pirs", pir:0, img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Ulugh-Beg_madrasah_in_Gijduvan.JPG/960px-Ulugh-Beg_madrasah_in_Gijduvan.JPG", credit:"Alaexis, CC BY-SA, Wikimedia Commons"},
+    {cat:"pirs", pir:0, img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Ulugh-Beg_madrasah_in_Gijduvan.JPG/960px-Ulugh-Beg_madrasah_in_Gijduvan.JPG", credit:"Alaexis, CC BY-SA 2.5, Wikimedia Commons"},
     {cat:"pirs", pir:6, img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Bahoutdin_Architectural_Complex_02.jpg/960px-Bahoutdin_Architectural_Complex_02.jpg", credit:"Bgag, CC0, Wikimedia Commons"},
     {cat:"bukhara", place:"poikalyan", img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Po-i-Kalyan_in_Bukhara.jpg/960px-Po-i-Kalyan_in_Bukhara.jpg", credit:"Maksimsokolov, CC BY-SA 4.0, Wikimedia Commons"},
     {cat:"bukhara", place:"samanid", img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Samanid_Mausoleum%2C_Bukhara.jpg/960px-Samanid_Mausoleum%2C_Bukhara.jpg", credit:"Bgag (Bernard Gagnon), CC0, Wikimedia Commons"},

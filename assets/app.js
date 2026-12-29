@@ -2,7 +2,10 @@
 "use strict";
 var lang = localStorage.getItem("ypz-lang") || "en";
 if (!I18N[lang]) lang = "en";
-var wisdomIdx = Math.floor(Math.random()*11);
+if (typeof ENRICH!=="undefined") SITE.gallery = SITE.gallery.concat(ENRICH.galleryExtra);
+function enrich(){ return ENRICH.i18n[lang]; }
+function allWisdom(){ return t().wisdom.concat(enrich().wisdomExtra); }
+var wisdomIdx = Math.floor(Math.random()*28);
 var lastWisdom = wisdomIdx;
 var map = null, mapMarkers = [];
 var sections = ["home","intro","pirs","packages","guide","practical","about","enquire"];
@@ -58,7 +61,7 @@ function renderHome(){
   $("departuresCta").textContent = u.departuresCta;
   $("stripTitle").textContent = u.stripTitle;
   $("stripCta").textContent = u.stripCta;
-  $("photoStrip").innerHTML = SITE.gallery.map(function(g,gi){
+  $("photoStrip").innerHTML = SITE.gallery.slice(0,8).map(function(g,gi){
     var cap = galleryCaption(g);
     return '<figure data-gallery="'+gi+'"><img src="'+g.img+'" alt="'+esc(cap)+'" loading="lazy"><figcaption>'+esc(cap)+'<br>'+esc(g.credit)+'</figcaption></figure>';
   }).join("");
@@ -68,13 +71,13 @@ function renderHome(){
 }
 
 function renderWisdom(){
-  var w = t().wisdom[wisdomIdx % t().wisdom.length];
+  var w = allWisdom()[wisdomIdx % allWisdom().length];
   $("wisdomText").textContent = "“"+w.text+"”";
   $("wisdomAttr").textContent = "— "+w.attr;
 }
 $("wisdomBtn").addEventListener("click",function(){
   var n;
-  do { n = Math.floor(Math.random()*t().wisdom.length); } while (n===lastWisdom);
+  do { n = Math.floor(Math.random()*allWisdom().length); } while (n===lastWisdom);
   wisdomIdx = n; lastWisdom = n; renderWisdom();
 });
 
@@ -118,7 +121,10 @@ function renderIntro(){
   var d = t().intro;
   var extra = '<h2 class="section-title">'+esc(d.principlesTitle)+'</h2><div class="principles">'+
     d.principles.map(function(p,i){ return '<div class="principle"><b>'+(i+1)+'. '+esc(p[0])+'</b><br>'+esc(p[1])+'</div>'; }).join("")+
-    '</div><p class="section-lede">'+esc(d.principlesNote)+'</p>';
+    '</div><p class="section-lede">'+esc(d.principlesNote)+'</p>'+
+    '<h2 class="section-title">'+esc(enrich().labels.timeline)+'</h2><div class="timeline">'+
+    enrich().timeline.map(function(r,i){ return '<div class="timeline-row"><span class="tl-when">'+esc(r[0])+'</span><span><a href="#pir-'+SITE.pirs[i].id+'"><b>'+esc(r[1])+'</b></a> — '+esc(r[2])+'<br><small>'+esc(r[3])+'</small></span></div>'; }).join("")+
+    '</div><p class="note">'+esc(enrich().labels.timelineNote)+'</p>';
   proseSection("intro", d, extra);
 }
 
@@ -134,6 +140,15 @@ function renderPirs(){
     }).join("")+"</div>";
 }
 
+function pirPhotos(p,idx){
+  var photos = (ENRICH.photos[p.id]||[]);
+  if (!photos.length) return "";
+  return '<h3>'+esc(enrich().labels.photos)+'</h3><div class="gallery-grid pir-photos">'+
+    photos.map(function(ph){
+      var cap = t().pirText[idx].name+" — "+t().pirText[idx].place;
+      return '<figure><img src="'+ph.img+'" alt="'+esc(cap)+'" loading="lazy"><figcaption>'+esc(cap)+"<br>"+esc(ph.credit)+"</figcaption></figure>";
+    }).join("")+"</div>";
+}
 function renderPirDetail(idx){
   var u = t().ui, p = SITE.pirs[idx], pt = t().pirText[idx];
   var prev = idx>0 ? SITE.pirs[idx-1] : null, next = idx<6 ? SITE.pirs[idx+1] : null;
@@ -147,6 +162,10 @@ function renderPirDetail(idx){
     (prev?'<span>'+esc(u.teacher)+': <a href="#pir-'+prev.id+'">'+esc(t().pirText[idx-1].name)+'</a></span>':"")+
     (next?'<span>'+esc(u.successor)+': <a href="#pir-'+next.id+'">'+esc(t().pirText[idx+1].name)+'</a></span>':"")+
     '</div><p>'+esc(pt.bio)+'</p>'+
+    '<h3>'+esc(enrich().labels.history)+'</h3>'+enrich().pirExtra[idx].history.map(function(h){return '<p>'+esc(h)+'</p>';}).join("")+
+    '<h3>'+esc(enrich().labels.works)+'</h3><p>'+esc(enrich().pirExtra[idx].works)+'</p>'+
+    '<h3>'+esc(enrich().labels.sayings)+'</h3>'+enrich().pirExtra[idx].sayings.map(function(sy){return '<blockquote class="saying">“'+esc(sy.text)+'”<footer>'+esc(sy.note)+'</footer></blockquote>';}).join("")+
+    pirPhotos(p,idx)+
     '<h3>'+esc(u.shrineToday)+'</h3><p>'+esc(pt.shrine)+'</p>'+
     '<h3>'+esc(u.ziyaratHere)+' · '+esc(u.adab)+'</h3><p>'+esc(t().guide.paras[1])+'</p>'+
     '<h3>'+esc(u.packagesIncluding)+'</h3><ul>'+
@@ -181,7 +200,7 @@ function renderPackages(){
 
 function galleryCaption(g){
   if (typeof g.pir==="number") return t().pirText[g.pir].name+" — "+t().pirText[g.pir].place;
-  return t().ui.places[g.place];
+  return t().ui.places[g.place] || enrich().placesExtra[g.place] || g.place;
 }
 function renderGallery(){
   var u = t().ui;
@@ -224,6 +243,8 @@ function renderAbout(){
   var d = t().about;
   var extra = '<h2 class="section-title">'+esc(d.faqTitle)+"</h2>"+
     d.faq.map(function(f){ return "<h3>"+esc(f[0])+"</h3><p>"+esc(f[1])+"</p>"; }).join("")+
+    '<h2 class="section-title">'+esc(enrich().labels.sources)+'</h2><p>'+esc(enrich().labels.sourcesNote)+'</p><ul class="sources">'+
+    enrich().sources.map(function(src){ return '<li>'+esc(src)+'</li>'; }).join("")+'</ul>'+
     '<p class="note">'+esc(t().ui.contactPending)+"</p>";
   proseSection("about", d, extra);
 }
