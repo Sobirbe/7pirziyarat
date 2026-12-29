@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yetti Pir Ziyarat — Naqshbandi Pilgrimage in Bukhara, Uzbekistan</title>
+<meta name="description" content="Naqshbandi ziyarat to the Seven Pirs of Bukhara, Uzbekistan: introduction, shrine guides, tourist map, packages and practical information in English, Bahasa, Turkish, Russian and Uzbek.">
+<meta property="og:title" content="Yetti Pir Ziyarat — The Seven Pirs of Bukhara">
+<meta property="og:description" content="A specialist Naqshbandi pilgrimage platform for Bukhara, Uzbekistan. Dil ba yor, dast ba kor — heart with Allah, hands at work.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Po-i-Kalyan_in_Bukhara.jpg/960px-Po-i-Kalyan_in_Bukhara.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230f4c4c'/%3E%3Cpath d='M50 18 L62 50 L50 82 L38 50 Z' fill='%23c9a24b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span> Yetti Pir Ziyarat</a>
+    <nav class="lang-switch" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="id">Bahasa</button><button data-lang="tr">Türkçe</button><button data-lang="ru">Русский</button><button data-lang="uz">Özbek</button>
+    </nav>
+  </div>
+  <nav class="main-nav" id="mainNav" aria-label="Main"></nav>
+</header>
+
+<main id="app">
+  <section id="home" class="page-section">
+    <div class="hero">
+      <div class="hero-text">
+        <h1 id="heroTitle"></h1>
+        <p class="hero-sub" id="heroSub"></p>
+        <p class="hero-motto" id="heroMotto"></p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#enquire" id="heroCta1"></a>
+          <a class="btn btn-ghost" href="#pirs" id="heroCta2"></a>
+        </div>
+      </div>
+    </div>
+    <div class="wisdom-bar" role="region" aria-live="polite">
+      <span class="wisdom-label" id="wisdomLabel"></span>
+      <blockquote><span id="wisdomText"></span> <cite id="wisdomAttr"></cite></blockquote>
+      <button class="wisdom-btn" id="wisdomBtn" type="button"></button>
+    </div>
+
+    <h2 class="section-title" id="mapTitle"></h2>
+    <p class="section-lede" id="mapLede"></p>
+    <div id="map" aria-label="Map"><p class="section-lede" style="padding-top:40px">Gijduvon → Revgar → Anjirbog → Romitan → Samos → Sukhar → Qasri Orifon</p></div>
+    <div class="map-legend" id="mapLegend"></div>
+    <div class="route-legs" id="routeLegs"></div>
+
+    <h2 class="section-title" id="homePackagesTitle"></h2>
+    <div class="cards" id="homePackages"></div>
+
+    <h2 class="section-title" id="whyTitle"></h2>
+    <div class="cards" id="whyCards"></div>
+
+    <h2 class="section-title" id="departuresTitle"></h2>
+    <p class="section-lede" id="departuresText"></p>
+    <p class="center"><a class="btn btn-primary" href="#enquire" id="departuresCta"></a></p>
+
+    <h2 class="section-title" id="stripTitle"></h2>
+    <div class="photo-strip" id="photoStrip"></div>
+    <p class="center"><a class="btn btn-ghost dark" href="#gallery" id="stripCta"></a></p>
+  </section>
+
+  <section id="intro" class="page-section"></section>
+  <section id="pirs" class="page-section"></section>
+  <section id="pir-detail" class="page-section"></section>
+  <section id="packages" class="page-section"></section>
+  <section id="guide" class="page-section"></section>
+  <section id="practical" class="page-section"></section>
+  <section id="gallery" class="page-section"></section>
+  <section id="about" class="page-section"></section>
+  <section id="enquire" class="page-section"></section>
+</main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <figure><img id="lightboxImg" alt=""><figcaption id="lightboxCap"></figcaption></figure>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
