@@ -156,7 +156,10 @@ function renderPirDetail(idx){
     '<h2 class="section-title">'+(idx+1)+'. '+esc(pt.name)+'</h2>'+
     '<div class="pir-hero">'+pirImg(p,idx,pt.name)+'</div>'+
     (p.img ? '<p class="center"><small>'+esc(pt.name)+' — '+esc(p.credit)+'</small></p>'
-           : '<p class="center"><small>'+esc(u.noPhoto)+'</small></p>')+
+           : '<p class="center"><small>'+esc(u.noPhoto)+
+             (p.photoSource ? ' <a target="_blank" rel="noopener" href="'+p.photoSource+'">'+
+               esc({en:"View a photo of the mausoleum at its source",id:"Lihat foto makam di sumbernya",tr:"Türbenin fotoğrafını kaynağında görün",ru:"Посмотреть фото мавзолея у источника",uz:"Maqbara suratini manbada köriş"}[lang]||"View photo at source")+'</a>' : "")+
+             '</small></p>')+
     '<div class="pir-meta"><span>'+esc(pt.place)+'</span><span>'+esc(pt.century)+'</span>'+
     '<span>~'+p.distKm+' km '+esc(u.distFromBukhara)+'</span>'+
     (prev?'<span>'+esc(u.teacher)+': <a href="#pir-'+prev.id+'">'+esc(t().pirText[idx-1].name)+'</a></span>':"")+

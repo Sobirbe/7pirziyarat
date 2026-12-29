@@ -10,7 +10,7 @@ const SITE = {
      credit:"Ibrohimova Muhlisa, CC0, Wikimedia Commons", creditUrl:"https://commons.wikimedia.org/wiki/File:Xoja_Orif_Ar-Revgari_majmuasi.jpg"},
     {id:"faghnawi", lat:40.020, lng:64.520, approx:true, distKm:38, img:null},
     {id:"ramitani", lat:39.932, lng:64.384, approx:true, distKm:32, img:null},
-    {id:"sammasi", lat:39.870, lng:64.330, approx:true, distKm:27, img:null},
+    {id:"sammasi", lat:39.870, lng:64.330, approx:true, distKm:27, img:null, photoSource:"https://share.google/tiYnJMjXplQTAWOIZ"},
     {id:"kulal", lat:39.773294, lng:64.57083, approx:false, distKm:13,
      img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Sayyid_Amir_Kulol_Maqbarasi_01.jpg/960px-Sayyid_Amir_Kulol_Maqbarasi_01.jpg",
      credit:"Panpanchik, CC BY-SA 4.0, Wikimedia Commons", creditUrl:"https://commons.wikimedia.org/wiki/File:Sayyid_Amir_Kulol_Maqbarasi_01.jpg"},
