@@ -14,7 +14,7 @@ shrines: [
   creditUrl:"https://commons.wikimedia.org/wiki/File:Madrasah_Khoja_Ahrar_4703.JPG"},
  {id:"zohid", lat:38.319801, lng:67.639677, approx:true, distKm:null, img:null,
   photoSource:"https://maskanlar.uz/en/places/mavlono-muhammad-zohid-ziyoratgohi"},
- {id:"darvesh", lat:39.09926, lng:66.99213, approx:true, distKm:null, img:null,
+ {id:"darvesh", lat:39.09926, lng:66.99213, approx:false, distKm:null, img:null,
   photoSource:"https://voha-turizm.uz/en/complex/19/oq-suv-ziyoratgohi-kitob-tumani"},
  {id:"imkanagiy", lat:39.12633, lng:66.98982, approx:true, distKm:null, img:null,
   photoSource:"https://voha-turizm.uz/en/complex/20/abdulboqiy-xojagi-emkanagiy-ziyoratgohi-kitob-tumani"}
@@ -489,7 +489,7 @@ shrines:[
   img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Makhdumi_Azam_Mausoleum_02.jpg/960px-Makhdumi_Azam_Mausoleum_02.jpg",
   credit:"Shukhrat Sadiev, CC BY-SA 4.0, Wikimedia Commons",
   creditUrl:"https://commons.wikimedia.org/wiki/File:Makhdumi_Azam_Mausoleum_02.jpg"},
- {id:"sufiolloyor",lat:38.32,lng:67.64,approx:true,img:null,
+ {id:"sufiolloyor",lat:38.328896,lng:67.621684,approx:true,img:null,
   photoSource:"https://tridm.uz/en/guides/unified-texts/?r=surxondaryo&o=16"}
 ],
 i18n:{

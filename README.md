@@ -9,7 +9,8 @@ Static site, no build step. Five languages — English, Bahasa (Indonesian/Malay
 ```sh
 python3 -m http.server 8000
 # open http://localhost:8000
-node check.js   # content/structure checker
+node check.js   # content/structure checker (260 checks)
+node tools/generate-seo.js   # regenerate static language pages after content edits
 ```
 
 ## Enable GitHub Pages
@@ -22,7 +23,12 @@ Repository **Settings → Pages → Build and deployment → Source: Deploy from
 - `assets/style.css` — styling (warm sand / turquoise / deep green)
 - `assets/data.js` — all content in five languages, pir/package/gallery data
 - `assets/chain.js` — five extra Golden Chain shrines, 12-vs-13 count note, Golden Chain package, tier-2 shrines; merged into the data at load
-- `assets/app.js` — rendering, routing, maps, wisdom rotation, gallery lightbox, enquiry form
+- `assets/redesign.js` — contact configuration (empty until owner supplies verified details) + redesign UI strings in five languages
+- `assets/places.js` / `COORDINATES.md` — structured coordinate-verification record for all 16 places
+- `assets/app.js` — rendering, routing, dropdown/hamburger nav, maps, planner, wisdom, gallery lightbox, enquiry form
+- `en/ id/ tr/ ru/ uz/` — generated static SEO pages (regenerate: `node tools/generate-seo.js`); `sitemap.xml`, `robots.txt`, `404.html`
+- `PROJECT_PROGRESS.md` — redesign status, classifications, outstanding owner inputs
+- `IMAGE_CREDITS.md` — photograph attribution/licensing record
 - `check.js` — verifies language-dictionary parity, twelve shrines, four packages, tier-2 shrines, credits, no invented licence/reviews, file presence and size
 
 ## Honesty rules built in
@@ -31,7 +37,7 @@ Repository **Settings → Pages → Build and deployment → Source: Deploy from
 - No invented licence number, reviews, ratings, traveller counts or confirmed departure dates. Group departures (Ramadan / Eid / September) are "dates to be confirmed — register interest".
 - Popular customs (wish tree, Sangi Murod stone, "three visits = Hajj") are labelled popular belief/custom, never tariqat doctrine.
 - Map pins use verified coordinates where available; village-level pins are labelled approximate.
-- Where no licensed photo of a shrine exists, a medallion placeholder is shown instead of another shrine's picture.
+- Where no licensed photo of a shrine exists, an elegant medallion panel is shown instead of another shrine's picture.
 
 ## Image credits
 
@@ -51,7 +57,7 @@ Map tiles © OpenStreetMap contributors.
 2. Real WhatsApp / Telegram number and contact email; wire the enquiry form to a backend or form service so enquiries are received automatically.
 3. Confirm all package prices, hotel tiers and single-room supplements with suppliers.
 4. Confirm real fixed-departure dates (Ramadan / Eid / September festival).
-5. Replace medallion placeholders with licensed/own photographs of the Riwgari, Faghnawi, Ramitani, Sammasi and Kulal shrines; verify exact shrine coordinates on the ground.
+5. Replace medallion panels with licensed/own photographs of the Riwgari, Faghnawi, Ramitani, Sammasi and Kulal shrines; verify exact shrine coordinates on the ground.
 6. Custom domain, analytics, privacy/terms pages; later languages: Urdu, Persian, Arabic.
 
 ## Enrichment (2026-12-29)
@@ -62,7 +68,7 @@ Map tiles © OpenStreetMap contributors.
   credited Wikimedia Commons photographs (pir pages + gallery).
 - Sayings are reported sayings from named later sources, not verbatim records;
   contested dates are flagged on the pir pages and timeline.
-- Shrines still without a licensed Commons photograph (Faghnawi, Ramitani, Sammasi) keep the medallion placeholder — no substitute images.
+- Shrines still without a licensed Commons photograph (Faghnawi, Ramitani, Sammasi) keep the medallion panel — no substitute images.
 
 ## Golden Chain extension (2026-12-30)
 

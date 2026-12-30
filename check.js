@@ -50,13 +50,13 @@ ok(allGallery.length>=20, "gallery photos >=20 ("+allGallery.length+")");
 allGallery.forEach((g,i)=>{
   ok(g.img.includes("wikimedia.org") && !!g.credit, "gallery "+i+" Commons image with credit");
 });
-const allText = ["index.html","assets/app.js","assets/data.js","assets/enrich.js","assets/chain.js","assets/style.css","README.md"]
+const allText = ["index.html","assets/app.js","assets/data.js","assets/enrich.js","assets/chain.js","assets/redesign.js","assets/places.js","assets/style.css","README.md"]
   .map(f=>fs.existsSync(path.join(root,f))?fs.readFileSync(path.join(root,f),"utf8"):"").join("\n");
 ["index.html","assets/style.css","assets/data.js","assets/enrich.js","assets/chain.js","assets/app.js","README.md",".nojekyll"].forEach(f=>{
   ok(fs.existsSync(path.join(root,f)), "file exists: "+f);
 });
 ok(!/licence no\.|license no\.|licence number: \d|★|rating of \d|5 stars/i.test(allText), "no invented licence number or star rating");
-ok(!/Sobir|Shukurov/i.test(allText), "no personal author name");
+ok(!/\bSobir\b(?!be)|Shukurov/i.test(allText), "no personal author name (domain excluded)");
 ok(allText.includes("$199") && allText.includes("$399"), "anchor prices $199 / $399 present");
 ok(!fs.existsSync(path.join(root,".github")), "no .github workflow directory");
 
@@ -111,6 +111,46 @@ if (CHAIN.tier2){
   });
   langs.forEach(l=> ok(CHAIN.tier2.i18n[l].items.length===CHAIN.tier2.shrines.length, "tier-2 items: "+l));
 }
+
+// --- redesign invariants ---
+const redesignSrc = fs.readFileSync(path.join(root,"assets/redesign.js"),"utf8");
+const placesSrc = fs.readFileSync(path.join(root,"assets/places.js"),"utf8");
+const {REDESIGN, CONTACT, PLACES} = eval(redesignSrc + "\n" + placesSrc + "\n;({REDESIGN, CONTACT, PLACES})");
+const rbase = keyPaths(REDESIGN.en,"").sort().join("\n");
+langs.slice(1).forEach(l=>{
+  const kp = keyPaths(REDESIGN[l],"").sort().join("\n");
+  ok(kp===rbase, "redesign dictionary keys match en: "+l);
+  ok(!kp.includes("EMPTY"), "redesign no empty strings: "+l);
+});
+langs.forEach(l=> ok(REDESIGN[l].navGroups.length===7, "nav groups =7: "+l));
+const uzRedesign = JSON.stringify(REDESIGN.uz);
+ok(!/o'|g'|sh|ch/i.test(uzRedesign.replace(/"schematic"|startsTashkent|WhatsApp|Bahasa|#chain|teachingsCta|approxShort/g,"")), "uzbek redesign latest orthography (ÖĞŞÇ kept)");
+ok(CONTACT.email==="" && CONTACT.whatsapp==="" && CONTACT.operatorLicence==="", "no invented contact/operator details");
+ok(PLACES.length===16, "coordinate records for 16 places");
+PLACES.forEach(pl=>{
+  ok(typeof pl.latitude==="number" && pl.coordinateSources.length>=1 && pl.lastVerified==="2026-12-30", "place record "+pl.id);
+});
+const riw = SITE.pirs.find(p=>p.id==="riwgari");
+ok(Math.abs(riw.lat-40.122834)<1e-6 && riw.approx===false, "riwgari pin corrected to OSM complex");
+["faghnawi","ramitani","sammasi"].forEach(id=>{
+  const p=SITE.pirs.find(x=>x.id===id); ok(p.approx===false, id+" pin verified exact");
+});
+ok(!/medallion placeholder|integration stage/i.test(allText), "no development placeholder language");
+const appSrc = fs.readFileSync(path.join(root,"assets/app.js"),"utf8");
+ok(appSrc.includes("hamburger") && appSrc.includes("renderPlanner") && appSrc.includes("captureForm"), "hamburger + planner + form preservation present");
+ok(!appSrc.includes('mailto:?'), "no empty-recipient mailto");
+["sitemap.xml","robots.txt","404.html","PROJECT_PROGRESS.md","COORDINATES.md","IMAGE_CREDITS.md","tools/generate-seo.js"].forEach(f=>{
+  ok(fs.existsSync(path.join(root,f)), "redesign file exists: "+f);
+});
+langs.forEach(l=>{
+  ok(fs.existsSync(path.join(root,l,"index.html")), "seo home: "+l);
+  ok(fs.existsSync(path.join(root,l,"shrines","bahauddin-naqshband","index.html")), "seo shrine page: "+l);
+  ok(fs.existsSync(path.join(root,l,"tours","golden-chain-10-days","index.html")), "seo tour page: "+l);
+});
+const seoSample = fs.readFileSync(path.join(root,"en","shrines","bahauddin-naqshband","index.html"),"utf8");
+ok(seoSample.includes('rel="canonical"') && seoSample.includes('hreflang="x-default"') && seoSample.includes("TouristAttraction"), "seo canonical/hreflang/JSON-LD present");
+ok(!/aggregateRating|"ratingValue"/.test(seoSample), "no fake ratings in structured data");
+
 let total=0;
 (function walk(d){ fs.readdirSync(d,{withFileTypes:true}).forEach(e=>{
   const p=path.join(d,e.name);

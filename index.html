@@ -3,54 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yetti Pir Ziyarat — Naqshbandi Pilgrimage in Bukhara, Uzbekistan</title>
-<meta name="description" content="Naqshbandi ziyarat to the Seven Pirs of Bukhara and the twelve Golden Chain shrines of Uzbekistan: introduction, shrine guides, tourist maps, packages and practical information in English, Bahasa, Turkish, Russian and Uzbek.">
+<title>Yetti Pir Ziyarat — Seven Pirs of Bukhara | Naqshbandi Pilgrimage Uzbekistan</title>
+<meta name="description" content="Seven Pirs of Bukhara and the Golden Chain shrines of Uzbekistan: Naqshbandi pilgrimage guides, interactive map, indicative tour packages and practical information in English, Bahasa, Turkish, Russian and Uzbek.">
+<link rel="canonical" href="https://sobirbe.github.io/7pirziyarat/">
+<link rel="alternate" hreflang="en" href="https://sobirbe.github.io/7pirziyarat/en/">
+<link rel="alternate" hreflang="id" href="https://sobirbe.github.io/7pirziyarat/id/">
+<link rel="alternate" hreflang="tr" href="https://sobirbe.github.io/7pirziyarat/tr/">
+<link rel="alternate" hreflang="ru" href="https://sobirbe.github.io/7pirziyarat/ru/">
+<link rel="alternate" hreflang="uz" href="https://sobirbe.github.io/7pirziyarat/uz/">
+<link rel="alternate" hreflang="x-default" href="https://sobirbe.github.io/7pirziyarat/en/">
 <meta property="og:title" content="Yetti Pir Ziyarat — The Seven Pirs of Bukhara">
 <meta property="og:description" content="A specialist Naqshbandi pilgrimage platform for Bukhara, Uzbekistan. Dil ba yor, dast ba kor — heart with Allah, hands at work.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Po-i-Kalyan_in_Bukhara.jpg/960px-Po-i-Kalyan_in_Bukhara.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230f4c4c'/%3E%3Cpath d='M50 18 L62 50 L50 82 L38 50 Z' fill='%23c9a24b'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://sobirbe.github.io/7pirziyarat/">
+<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Bahoutdin_Architectural_Complex_02.jpg/960px-Bahoutdin_Architectural_Complex_02.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23103F3A'/%3E%3Cpath d='M50 18 L62 50 L50 82 L38 50 Z' fill='%23B99349'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://thumb.wikimedia.org">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Yetti Pir Ziyarat","url":"https://sobirbe.github.io/7pirziyarat/","inLanguage":["en","id","tr","ru","uz"],"about":"Seven Pirs of Bukhara and Naqshbandi pilgrimage in Uzbekistan"}</script>
 </head>
 <body>
+<a class="skip-link" href="#app" id="skipLink">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span> Yetti Pir Ziyarat</a>
     <nav class="lang-switch" aria-label="Language">
       <button data-lang="en">EN</button><button data-lang="id">Bahasa</button><button data-lang="tr">Türkçe</button><button data-lang="ru">Русский</button><button data-lang="uz">Özbek</button>
     </nav>
+    <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">☰</button>
   </div>
   <nav class="main-nav" id="mainNav" aria-label="Main"></nav>
 </header>
 
-<main id="app">
+<main id="app" tabindex="-1">
   <section id="home" class="page-section">
     <div class="hero">
       <div class="hero-text">
+        <p class="hero-eyebrow" id="heroEyebrow"></p>
         <h1 id="heroTitle"></h1>
         <p class="hero-sub" id="heroSub"></p>
         <p class="hero-motto" id="heroMotto"></p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#enquire" id="heroCta1"></a>
-          <a class="btn btn-ghost" href="#pirs" id="heroCta2"></a>
+          <a class="btn btn-primary" href="#map" id="heroCta1"></a>
+          <a class="btn btn-ghost" href="#planner" id="heroCta2"></a>
         </div>
       </div>
     </div>
-    <div class="wisdom-bar" role="region" aria-live="polite">
-      <span class="wisdom-label" id="wisdomLabel"></span>
-      <blockquote><span id="wisdomText"></span> <cite id="wisdomAttr"></cite></blockquote>
-      <button class="wisdom-btn" id="wisdomBtn" type="button"></button>
+
+    <div class="editorial">
+      <div class="editorial-text">
+        <h2 class="section-title left" id="homeIntroTitle"></h2>
+        <p id="homeIntroText"></p>
+        <p><a class="btn btn-ghost dark" href="#intro" id="homeIntroCta"></a></p>
+      </div>
+      <figure class="editorial-photo">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Bahoutdin_Architectural_Complex_02.jpg/960px-Bahoutdin_Architectural_Complex_02.jpg" alt="Bahauddin Naqshband complex, Qasri Orifon" width="960" height="640" fetchpriority="high">
+        <figcaption id="heroCredit"></figcaption>
+      </figure>
     </div>
 
     <h2 class="section-title" id="mapTitle"></h2>
     <p class="section-lede" id="mapLede"></p>
-    <div id="map" aria-label="Map"><p class="section-lede" style="padding-top:40px">Gijduvon → Revgar → Anjirbog → Romitan → Samos → Sukhar → Qasri Orifon</p></div>
-    <div class="map-legend" id="mapLegend"></div>
-    <div class="route-legs" id="routeLegs"></div>
+    <div class="route-layout">
+      <div class="route-map-wrap">
+        <div id="map" aria-label="Map"><p class="section-lede" style="padding-top:40px">Ğijduvon → Revgar → Anjirboğ → Romitan → Samos → Suxar → Qasri Orifon</p></div>
+        <div class="map-tools" id="mapTools"></div>
+        <div class="map-legend" id="mapLegend"></div>
+        <p class="schematic-note" id="schematicNote"></p>
+      </div>
+      <div class="route-list-wrap">
+        <h3 class="center" id="routeListTitle"></h3>
+        <ol class="route-list" id="routeList"></ol>
+        <div class="route-legs" id="routeLegs"></div>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="meetTitle"></h2>
+    <div class="pir-grid" id="homePirs"></div>
 
     <h2 class="section-title" id="homePackagesTitle"></h2>
     <div class="cards" id="homePackages"></div>
+    <div id="homeCompare"></div>
+
+    <div class="wisdom-bar" role="region" aria-live="polite">
+      <span class="wisdom-label" id="wisdomLabel"></span>
+      <blockquote><span id="wisdomText"></span> <cite id="wisdomAttr"></cite></blockquote>
+      <p class="wisdom-note" id="wisdomNote"></p>
+      <button class="wisdom-btn" id="wisdomBtn" type="button"></button>
+      <p><a href="#intro" id="wisdomCta"></a></p>
+    </div>
 
     <h2 class="section-title" id="whyTitle"></h2>
     <div class="cards" id="whyCards"></div>
@@ -62,12 +105,19 @@
     <h2 class="section-title" id="stripTitle"></h2>
     <div class="photo-strip" id="photoStrip"></div>
     <p class="center"><a class="btn btn-ghost dark" href="#gallery" id="stripCta"></a></p>
+
+    <div class="prose" id="homeFaq"></div>
+
+    <h2 class="section-title" id="homeContactTitle"></h2>
+    <p class="section-lede" id="homeContactText"></p>
+    <p class="center"><a class="btn btn-primary" href="#enquire" id="homeContactCta"></a></p>
   </section>
 
   <section id="intro" class="page-section"></section>
   <section id="pirs" class="page-section"></section>
   <section id="pir-detail" class="page-section"></section>
   <section id="packages" class="page-section"></section>
+  <section id="planner" class="page-section"></section>
   <section id="guide" class="page-section"></section>
   <section id="practical" class="page-section"></section>
   <section id="gallery" class="page-section"></section>
@@ -77,15 +127,19 @@
 
 <footer class="site-footer" id="siteFooter"></footer>
 
-<div class="lightbox" id="lightbox" hidden>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
   <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
   <figure><img id="lightboxImg" alt=""><figcaption id="lightboxCap"></figcaption></figure>
+  <button class="lightbox-next" id="lightboxNext" aria-label="Next">›</button>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <script src="assets/data.js"></script>
 <script src="assets/enrich.js"></script>
 <script src="assets/chain.js"></script>
+<script src="assets/redesign.js"></script>
+<script src="assets/places.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
