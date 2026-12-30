@@ -660,7 +660,7 @@ uz: {
   ],
   intro:{title:"Kiriş — Naqşbandiya yöli", paras:[
     "Naqşbandiya — islomning buyuk söfiy tariqatlaridan biri va u şu yerda, Buxoro vohasida tuğilgan. Nomi Buxoroning şimoliy-şarqidagi Qasri Orifon qişloğidan Xoja Bahouddin Muhammad Naqşbanddan (1318–1389) olingan, ildizlari esa Xojagon — «Ustozlar» — orqali XII asrda Xoja Abdulxoliq Ğijduvoniyga boradi.",
-    "Ustozlar zanjiri, silsila, Buxoro atrofidagi şahar va qişloqlarda dafn etilgan yetti murşiddan ötadi: Ğijduvoniy, Orif Rivgariy, Mahmud Anjir Fağnaviy, Ali Romitaniy, Xoja Muhammad Boboyi Samosiy, Amir Kulol va nihoyat Bahouddin Naqşbandning özi. Ularning maqbaralarini şu tartibda ziyorat qiliş — Yetti Pir aylanasi — Buxoroning klassik Naqşbandiya ziyoratidir.",
+    "Ustozlar zanjiri, silsila, Buxoro atrofidagi şahar va qişloqlarda dafn etilgan yetti murşiddan ötadi: Ğijduvoniy, Orif Rivgariy, Xoja Mahmud Anjir Fağnaviy, Ali Romitaniy, Xoja Muhammad Boboyi Samosiy, Amir Kulol va nihoyat Bahouddin Naqşbandning özi. Ularning maqbaralarini şu tartibda ziyorat qiliş — Yetti Pir aylanasi — Buxoroning klassik Naqşbandiya ziyoratidir.",
     "Tariqat jim zikri (zikri xafiy), şariat va sunnatga qat'iy amal qilişi hamda Bahouddinning sözlari bilan xulosalanadigan içki intizomi bilan taniqli: «Dil ba yor, dast ba kor» — dil Alloh bilan, qöl işda. Naqşbandiy dunyodan çekinmaydi; işlaydi, savdo qiladi, oila quradi va dilini huzurda saqlaydi. «Olomon içida yolgizlik» (xalvat dar anjuman) — uning mashhur formulasi.",
     "Buxorodan bu yöl butun islom dunyosiga tarqaldi: Naqşbandiya-Mujaddidiya liniyasi asrlar davomida diniy hayotni şakllantirgan Hindistonga; Afğoniston va Eron orqali Turkiya va Kavkazga; va bugun Indoneziya hamda Malayziya katta, uyuşgan ziyoratçi guruhlarini yuboradigan Janubi-Şarqiy Osiyoga. Ular Buxoroga keladi, çunki zanjir şu yerdan boşlanadi — murşidlar qabri başinda duo qiliş va yölni silsila tartibida bosiş uçun.",
     "Qasri Orifondagi Bahouddin Naqşband majmuasi 2023-yildan buyon YuNESKOning «Ipak yöllari: Zarafşon–Qoraqum koridori» Butunjahon merosi obektining qismidir. Qolgan olti maqbara tinçroq qişloq va şahar majmualaridir — aynan şu ularning xarakteri va shuning uçun ular şoshmasdan, hurmat bilan ziyoratga loyiq."],
@@ -694,7 +694,7 @@ uz: {
   packagesText:[
     {name:"Bir kunda Yetti Pir", tagline:"Buxorodan xususiy avtomobil va gid — silsila tartibida töliq aylana.",
      priceRows:[["Xususiy avtomobil (3 mehmongaça)","$199 avtomobil uçun"],["Xususiy miniven (4–7 mehmon)","$289 avtomobil uçun"]],
-     days:["07:30 Buxorodan Ğijduvonga çiqiş (Abdulxoliq Ğijduvoniy).","Revgar (Orif Rivgariy) va Anjirboğ (Mahmud Anjir Fağnaviy), har bir maqbarada duo vaqti bilan.","Romitan (Ali Romitaniy), halol tuşlik, peşin namozi.","Samos (Xoja Muhammad Boboyi Samosiy), keyin Suxar (Amir Kulol).","Mavsumga köra asr/şom uçun Qasri Orifon (Bahouddin Naqşband); keçqurun Buxoroga qaytiş."],
+     days:["07:30 Buxorodan Ğijduvonga çiqiş (Abdulxoliq Ğijduvoniy).","Revgar (Orif Rivgariy) va Anjirboğ (Xoja Mahmud Anjir Fağnaviy), har bir maqbarada duo vaqti bilan.","Romitan (Ali Romitaniy), halol tuşlik, peşin namozi.","Samos (Xoja Muhammad Boboyi Samosiy), keyin Suxar (Amir Kulol).","Mavsumga köra asr/şom uçun Qasri Orifon (Bahouddin Naqşband); keçqurun Buxoroga qaytiş."],
      included:["Xususiy avtomobil va haydovçi","Öz tilingizda gid","Halol tuşlik","Şişadagi suv"],
      excluded:["Mehmonxona","Xalqaro parvozlar","Şaxsiy xarajatlar va sadaqa"]},
     {name:"Şoshmasdan Yetti Pir — 3 kun", tagline:"Buxoroda ikki keç, aylana ikki tinç kunda, eski şahar ziyorati bilan.",
@@ -715,7 +715,7 @@ uz: {
     {name:"Muhammad Orif Rivgariy", place:"Revgar, Şofirkon tumani", century:"XIII asr",
      bio:"Ğijduvoniyning xalifasi va Buxoro shimolidagi qişloqlarda uning yölining saqlovçisi. Rivgariy orqali zanjir asosçidan keyingi avlodlarga ötdi.",
      shrine:"Maqbarasi Şofirkon tumani Revgar qişloğida turadi. Bu tinç qişloq majmuasi; mehmonlar kamtarona kiyinişi va mutasaddilarni salomlaşi kerak."},
-    {name:"Mahmud Anjir Fağnaviy", place:"Anjirboğ, Vobkent tumani", century:"XIII asr",
+    {name:"Xoja Mahmud Anjir Fağnaviy", place:"Anjirboğ, Vobkent tumani", century:"XIII asr",
      bio:"Rivgariyning şogirdi, zikrni oddiy odamlarga açgani va kamtarligi bilan eslanadi — nomi uyi yonidagi anjir daraxtini eslatadi.",
      shrine:"Qabri Vobkent tumani Anjirboğ qişloğida, boğlar orasidagi kamtarona majmuada."},
     {name:"Ali Romitaniy", place:"Romitan", century:"XIII–XIV asrlar",
