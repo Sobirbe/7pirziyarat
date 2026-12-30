@@ -368,7 +368,7 @@ uz: {
  labels:{
   beyondTitle:"Yetti Pirdan keyin — Özbekistondagi Oltin silsila",
   beyondLede:"Silsila Qasri Orifonda tugamagan. Asosiy Oltin silsilaning yana beş murşidi Özbekistonda dafn etilgan — Denov, Samarqand, Oltinsoy va Kitobda. Attor bilan Ahror orasida Tojikistonda dafn etilgan Yaqub Çarxiy turadi, şunıŋ uçun Özbekiston yönalişida bitta halol boşliq bor.",
-  countNote:"Neçta — 12 mi, 13 mi? Asosiy Oltin silsilaning ön ikki murşidi Özbekistonda dafn etilgan: Buxoroning Yetti Piri hamda Attor, Ahror, Zohid, Darveş Muhammad va Imkanagiy. Samarqand yaqinidagi Dahbedda Maxdumi A'zam meşhur 13-naqşbandiy ziyoratgohni taşkil etadi, ammo u Dahbediya tarmoğiga tegışli, bu asosiy silsila tartibiga emas, şunıŋ uçun uni tarmoq qoşimçasi sifatida taqdim etamiz. Rasmiy «12 maskan» röyxati yöq; bu manbalar bergan silsila. Bitta aniqlaş tartışmalı: köp silsila manbalari Muhammad Zohid qabrini Tojikistondagi Vaxşga qöyadi, özbek mahalliy an'anasi esa uning ziyoratgohini Oltinsoydagi Vaxşuvorda saqlaydi — mahalliy ziyoratgohni körsatamiz va buni oçiq aytamiz.",
+  countNote:"Neçta — 12 mi, 13 mi? Asosiy Oltin silsilaning ön ikki murşidi Özbekistonda dafn etilgan: Buxoroning Yetti Piri hamda Attor, Ahror, Zohid, Darveş Muhammad va Imkanagiy. Samarqand yaqinidagi Dahbedda Maxdumi A'zam meşhur 13-naqşbandiy ziyoratgohni taşkil etadi, ammo u Dahbediya tarmoğiga tegışli, bu asosiy silsila tartibiga emas, şunıŋ uçun uni tarmoq qoşimçasi sifatida taqdim etamiz. Rasmiy «12 maskan» röyxati yöq; bu manbalar bergan silsila. Bitta aniqlaş bahsli: köp silsila manbalari Muhammad Zohid qabrini Tojikistondagi Vaxşga qöyadi, özbek mahalliy an'anasi esa uning ziyoratgohini Oltinsoydagi Vaxşuvorda saqlaydi — mahalliy ziyoratgohni körsatamiz va buni oçiq aytamiz.",
   mapTitle:"Xarita — 8-dan 12-gaça ziyoratgohlar",
   mapLede:"8–12 belgilar silsila tartibida. Taxminiy deb belgilangan nuqtalar ölçangan ziyoratgoh nuqtasini emas, şahar yoki qişloq hududini körsatadi. Ziyoratgoh sahifasini oçiş uçun belgi yoki ismni bosing.",
   noSaying:"Tekşira oladigan nomlangan manbada uning birorta sözü yozilmagan, şunıŋ uçun öylab topmasdan heç narsa çop etmaymiz.",
@@ -402,10 +402,10 @@ uz: {
    sayings:[{text:"Bizga boşqa vazifa yuklatilgan: musulmonlarni zolimlar yomonligidan himoya qiliş, buning uçun podşohlar bilan muomala qilişimiz kerak.",note:"Hamid Algar Ahror manqibaviy an'anasidan keltirgan rivoyat söz."},
             {text:"Boşqa musulmonni xursand qiladigan xizmat, vaqt talab qilsa, zikr va muraqabadan oldin turadi.",note:"Şogird manbalaridagi xizmat haqidagi rivoyat ta'limining qayta bayoni."}]},
   {history:["Silsila manbalari uning sanalarini 852–936-hijriy beradi (1448/49 tuğilgan, 1529/30 vafot); özbek mahalliy adabiyoti taxminan 1460–1530 beradi. U Yaqub Çarxiyning qarindoşi bölgan — bir rivoyatga köra qizining ögli — avval Çarxiy vorisidan ta'lim olgan, keyin Ahrordan ijozat olgan.",
-            "Qayerda dafn etilgani tartışmalı. Asosiy silsila manbalari qabrini hozirgi Tojikistondagi Vaxşga qöyadi; özbek an'anasi Oltinsoydagi Vaxşuvor ziyoratgohini uning deb biladi va şu nomdagi keyinroqdagi Vaxşuvor olimi bilan aralaşişi mumkin. Mahalliy ziyoratgohni halol an'ana sifatida taqdim etamiz."],
+            "Qayerda dafn etilgani bahsli. Asosiy silsila manbalari qabrini hozirgi Tojikistondagi Vaxşga qöyadi; özbek an'anasi Oltinsoydagi Vaxşuvor ziyoratgohini uning deb biladi va şu nomdagi keyinroqdagi Vaxşuvor olimi bilan aralaşişi mumkin. Mahalliy ziyoratgohni halol an'ana sifatida taqdim etamiz."],
    works:"Oltin silsila Muhammad Zohidining aniq hujjatlangan asari ma'lum emas. Özbek sahifalar turkiy Qur'on qiroati haqidagi Tajvizi turki asarini Vaxşuvorlik Mavlonoiy Zohidga nisbat beradi, ammo u muallif keyinroqdagi asrga tegışli körinadi, şunıŋ uçun asarni unga da'vo qilmaymiz.",
    sayings:[]},
-  {history:["Darveş Muhammad yölni togasi Muhammad Zohiddan olgan. Tuğilgan yili juda tartışmalı — silsila röyxatlari 846/1443, özbek mahalliy adabiyoti 1470 beradi — 970-hijriy 19-muharramdagi (1562/63) vafoti esa izçil.",
+  {history:["Darveş Muhammad yölni togasi Muhammad Zohiddan olgan. Tuğilgan yili juda bahsli — silsila röyxatlari 846/1443, özbek mahalliy adabiyoti 1470 beradi — 970-hijriy 19-muharramdagi (1562/63) vafoti esa izçil.",
             "U Kitob etaklarida örgetgan, holatini yaşirgan, dehqonçilik bilan tirikçilik qilgan va hadis örgetgani rivoyat qilinadi. Ögli Abdulboqiy, Xojagi Imkanagiy, vorisi bölgan."],
    works:"Saqlangan kitobi aniq belgilanmagan. Özbek manbalar — tekşirilgan qölyozma emas, rivoyat sifatida — Ibn Arabiy ta'sirida vahdat al-vujud haqida risola yozganini xabar qiladi. Esda qolgan ta'limi amaliy: jimlik va söz har biri öz vaqtida, me'yor va Sunnatga bağliqlik.",
    sayings:[{text:"Jim turiş vaqti bölsa, jim turing; sözlaş vaqti kelsa, sözlaşing. Bir joy bir işni qilişingiz uçun mos bölsa, qiling.",note:"Kitob naqşbandiy olimlari haqidagi 2020-konferensiya maqolasida keltirilgan rivoyat ta'lim."}]},
@@ -418,7 +418,7 @@ uz: {
   ["Vaf. 1400","Xoja Alouddin Attor","Denov, Surxondaryo","Bahouddinning kuyovi va vorisi","attar"],
   ["Vaf. 1447","Yaqub Çarxiy","Tojikistonda dafn etilgan","Attor bilan Ahror orasida; yönalişning Özbekistondan taşqaridagi yagona boşliği",""],
   ["1404–1490","Xoja Ahror Valiy","Samarqand","Tariqat Markaziy Osiyoda yetakçi böladi","ahrar"],
-  ["Vaf. 1529/30","Mavlono Muhammad Zohid","Vaxşuvor, Oltinsoy (mahalliy an'ana)","Ahrordan ijozatli; qabr aniqlaşi tartışmalı","zohid"],
+  ["Vaf. 1529/30","Mavlono Muhammad Zohid","Vaxşuvor, Oltinsoy (mahalliy an'ana)","Ahrordan ijozatli; qabr aniqlaşi bahsli","zohid"],
   ["Vaf. 1562/63","Darveş Muhammad","Xoja Isfaroz, Kitob","Zohidning jiyani va vorisi","darvesh"],
   ["1512–1600","Xojagi Imkanagiy","Xoja Ilmkon, Kitob","Boqiy Billahni Hindistonga yuborgan","imkanagiy"]
  ],
@@ -551,7 +551,7 @@ tr:{labels:{title:"Diğer Nakşibendi türbeleri",lede:"Silsilenin ötesi: ziyar
   bio:"Seyyid Ahmed Hacegi Kasani, Hoca Ahrar hattında Muhammed Kadı'nın müridi ve Dahbediyye irsî kolunun kurucusu — bu yüzden ana silsilenin on ikisinin yanında tanınmış 13. türbe.",
   history:"Canibek Sultan'ın davetiyle Dahbed'e taşındı ve 1542'de orada vefat etti. Yalangtush Bahodir türbeyi 1619'da yaptırdı: on iki kubbeli hankâh, Cuma camisi ve kendisinin ve soyundan gelenlerin mezar taşlarıyla büyük mermer dahma.",
   shrine:"Kutsallıkta Semerkant bölgesinde yalnız Hoca Ahrar'dan sonra gelir. 2025–26'da büyük bir yeniden inşa başladı, ziyaret düzeni eski fotoğraflardan farklı olabilir; seyahatten önce teyit ederiz. Yaşayan ibadet yeri — edep, lütfen."},
- {name:"Sufi Olloyor (Sufi Allahyar)",place:"Katta Vaxşuvor, Oltinsoy ilçesi, Surhanderya",century:"Yaklaşık 1644–1721 (tarihler tartışmalı)",
+ {name:"Sufi Olloyor (Sufi Allahyar)",place:"Katta Vaxşuvor, Oltinsoy ilçesi, Surhanderya",century:"Yaklaşık 1644–1721 (tarihler bahsli)",
   bio:"Nakşibendiyye-Müceddidiyye şeyhi ve Türkî ve Farsça Sufi şairi, Orta Asya'da hâlâ okunan Sabotul ojizin ve Maslakul muttaqin yazarı.",
   history:"Buhara'da eğitim aldı, yaklaşık 1710'da Katta Vaxşuvor'a yerleşti, orada vefat etti ve gömüldü. Türbe ve cami Vaxşuvor deresi kıyısındadır; bir kitabe 1713'te tamamlanmış okunur, bazı kısımlar daha eski ve sonradan onarılmış olabilir.",
   shrine:"Korunan, çok ziyaret edilen yerel türbe, 2019'dan beri ulusal miras listesinde, Muhammed Zohid'in Vaxşuvor'daki yerel türbesine yakın. Harita iğnemiz yaklaşıktır, köy düzeyinde. Lütfen edeple ziyaret edin."}
@@ -593,7 +593,7 @@ uz:{labels:{title:"Boşqa naqşbandiy ziyoratgohlar",lede:"Silsiladan taşqarida
   bio:"Sayyid Ahmad Xojagi Kasoniy, Xoja Ahror çiziğida Muhammad Qozi şogirdi va Dahbediya merosiy tarmoği asosçisi — şunıŋ uçun asosiy silsila ön ikkitasi yonida meşhur 13-ziyoratgoh.",
   history:"U Jonibek Sulton taklifi bilan Dahbedga köçgan va 1542-yilda u yerda vafot etgan. Yalangtöş Bahodir ziyoratgohni 1619-yilda qurgan: ön ikki gumbazli xonaqoh, juma masjidi va uning hamda avlodlari qabr toşlari bilan katta marmar daxma.",
   shrine:"Muqaddaslikda Samarqand mintaqasida faqat Xoja Ahrordan keyin turadi. 2025–26-yillarda katta qayta quriş boşlangan, şunıŋ uçun taşrif tartibi eski suratlardan farq qilişi mumkin; sayohatdan oldin tasdiqlaymiz. Tirik ibodat joyi — adab, iltimos."},
- {name:"Sufi Olloyor",place:"Katta Vaxşuvor, Oltinsoy tumani, Surxondaryo",century:"Taxminan 1644–1721 (sanalar tartışmalı)",
+ {name:"Sufi Olloyor",place:"Katta Vaxşuvor, Oltinsoy tumani, Surxondaryo",century:"Taxminan 1644–1721 (sanalar bahsli)",
   bio:"Naqşbandiya-Mujaddidiya şayxi va turkiy hamda forsiy sufi şoiri, Markaziy Osiyoda hali ham öqiladigan Sabotul ojizin va Maslakul muttaqin muallifi.",
   history:"Buxoroda ta'lim olgan, taxminan 1710-yilda Katta Vaxşuvorda joylaşgan, u yerda vafot etgan va dafn etilgan. Maqbara va masjid Vaxşuvor soyı böyida turadi; yozuv 1713-yilda tugallangan deb öqiladi, qisimlari eskiroq va keyin ta'mirlangan bölişi mumkin.",
   shrine:"Qöriqlanadigan, köp taşrif buyuriladigan mahalliy ziyoratgoh, 2019-yildan milliy meros röyxatida, Muhammad Zohidning Vaxşuvordagi mahalliy ziyoratgohiga yaqin. Xarita belgimiz taxminiy, qişloq darajasida. Iltimos, adab bilan ziyorat qiling."}

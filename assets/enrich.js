@@ -22,11 +22,11 @@ photos: {
  ],
  "riwgari": [
   {
-   "img": "https://upload.wikimedia.org/wikipedia/commons/0/07/Xoja_Orif_Ar-Revgari_majmuasi.jpg",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Xoja_Orif_Ar-Revgari_majmuasi.jpg/960px-Xoja_Orif_Ar-Revgari_majmuasi.jpg",
    "credit": "Ibrohimova Muhlisa, CC0, Wikimedia Commons"
   },
   {
-   "img": "https://upload.wikimedia.org/wikipedia/commons/7/7f/%D0%91%D0%A3%D0%A5%D0%9E%D0%A0%D0%9E_%D0%92%D0%98%D0%9B%D0%9E%D0%AF%D0%A2_%D0%A8%D0%9E%D0%A4%D0%98%D0%A0%D0%9A%D0%9E%D0%9D_%D0%A2%D0%A3%D0%9C%D0%90%D0%9D_%D0%A0%D0%95%D0%92%D0%93%D0%90%D0%A0%D0%98_%D0%9C%D0%90%D0%9A%D0%91%D0%90%D0%A0%D0%90%D0%A1%D0%98.jpg",
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/%D0%91%D0%A3%D0%A5%D0%9E%D0%A0%D0%9E_%D0%92%D0%98%D0%9B%D0%9E%D0%AF%D0%A2_%D0%A8%D0%9E%D0%A4%D0%98%D0%A0%D0%9A%D0%9E%D0%9D_%D0%A2%D0%A3%D0%9C%D0%90%D0%9D_%D0%A0%D0%95%D0%92%D0%93%D0%90%D0%A0%D0%98_%D0%9C%D0%90%D0%9A%D0%91%D0%90%D0%A0%D0%90%D0%A1%D0%98.jpg/960px-%D0%91%D0%A3%D0%A5%D0%9E%D0%A0%D0%9E_%D0%92%D0%98%D0%9B%D0%9E%D0%AF%D0%A2_%D0%A8%D0%9E%D0%A4%D0%98%D0%A0%D0%9A%D0%9E%D0%9D_%D0%A2%D0%A3%D0%9C%D0%90%D0%9D_%D0%A0%D0%95%D0%92%D0%93%D0%90%D0%A0%D0%98_%D0%9C%D0%90%D0%9A%D0%91%D0%90%D0%A0%D0%90%D0%A1%D0%98.jpg",
    "credit": "Rustamova Nozigul, CC BY 4.0, Wikimedia Commons"
   }
  ],
@@ -181,7 +181,7 @@ galleryExtra: [
  },
  {
   "cat": "pirs",
-  "img": "https://upload.wikimedia.org/wikipedia/commons/0/07/Xoja_Orif_Ar-Revgari_majmuasi.jpg",
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Xoja_Orif_Ar-Revgari_majmuasi.jpg/960px-Xoja_Orif_Ar-Revgari_majmuasi.jpg",
   "credit": "Ibrohimova Muhlisa, CC0, Wikimedia Commons",
   "pir": 1
  },

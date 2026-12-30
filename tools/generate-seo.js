@@ -15,7 +15,7 @@ const tier2 = CHAIN.tier2;
 const shrineSlug = {ghijduvani:"abdulkhaliq-ghijduvani",riwgari:"arif-riwgari",faghnawi:"mahmud-anjir-faghnawi",ramitani:"ali-ramitani",sammasi:"muhammad-baba-sammasi",kulal:"amir-kulal",naqshband:"bahauddin-naqshband",attar:"alauddin-attar",ahrar:"khoja-ahrar",zohid:"muhammad-zohid",darvesh:"darvesh-muhammad",imkanagiy:"khojagi-imkanagiy",parsa:"muhammad-parsa",chorbakr:"chor-bakr",dahbed:"makhdumi-azam-dahbed",sufiolloyor:"sufi-olloyor"};
 const slugOf = id => shrineSlug[id] || id;
 
-function page(lang, slug, title, desc, bodyHtml, jsonld, appHash){
+function page(lang, slug, title, desc, bodyHtml, jsonld, appHash, ogImage){
   const url = SITE_BASE + lang + "/" + (slug ? slug + "/" : "");
   const depth = slug ? slug.split("/").length + 1 : 1;
   const up = "../".repeat(depth);
@@ -35,7 +35,8 @@ ${alternates}
 <meta property="og:description" content="${esc(trunc(desc,180))}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE.pirs[6].img}">
+<meta property="og:image" content="${ogImage||SITE.pirs[6].img}">
+<link rel="preconnect" href="https://thumb.wikimedia.org">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="${up}assets/style.css">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
@@ -43,13 +44,13 @@ ${alternates}
 <body>
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="${up}?lang=${lang}#home"><span class="brand-mark" aria-hidden="true">✦</span> Yetti Pir Ziyarat</a>
-<nav class="lang-switch" aria-label="Language">${langs.map(l=>`<a class="btn btn-ghost dark" style="padding:4px 12px;min-height:36px" href="${SITE_BASE}${l}/${slug?slug+"/":""}">${l.toUpperCase()}</a>`).join("")}</nav>
+<nav class="lang-switch" aria-label="Language">${langs.map(l=>`<a class="btn btn-ghost dark" style="padding:8px 12px;min-height:44px" aria-current="${l===lang?"true":"false"}" href="${SITE_BASE}${l}/${slug?slug+"/":""}">${l.toUpperCase()}</a>`).join("")}</nav>
 </div></header>
 <main><section class="page-section visible">
 ${bodyHtml}
 <p class="center"><a class="btn btn-primary" href="${up}?lang=${lang}#${appHash}">${esc(REDESIGN[lang].ctaPlan2)}</a></p>
 </section></main>
-<footer class="site-footer"><p>${esc(I18N[lang].ui.footerText)}</p><p>${esc(I18N[lang].ui.footerCredits)}</p></footer>
+<footer class="site-footer"><nav class="footer-nav">${[["",REDESIGN[lang].navGroups[0][0]],["seven-pirs/",I18N[lang].ui.pirsTitle],["golden-chain/",CHAIN.i18n[lang].labels.beyondTitle],["map/",I18N[lang].ui.mapTitle],["tours/",I18N[lang].ui.packagesTitle],["about/",I18N[lang].about.title],["contact/",I18N[lang].ui.enquireTitle]].map(x=>`<a href="${up}${lang}/${x[0]}">${esc(x[1])}</a>`).join("")}</nav><p>${esc(I18N[lang].ui.footerText)}</p><p>${esc(I18N[lang].ui.footerCredits)}</p></footer>
 </body>
 </html>
 `;
@@ -96,7 +97,7 @@ for (const lang of langs){
   SITE.pirs.forEach((p,i)=>{
     const pt=d.pirText[i], ex=e.pirExtra[i];
     const body=`<div class="prose"><h1 class="section-title">${i+1}. ${esc(pt.name)}</h1>`+
-      (p.img?`<div class="pir-hero"><img src="${p.img}" alt="${esc(pt.name)}" width="960" height="640"></div><p class="center"><small>${esc(pt.name)} — ${esc(p.credit)}</small></p>`:"")+
+      (p.img?`<div class="pir-hero"><img src="${p.img}" alt="${esc(pt.name)}" width="960" height="640" fetchpriority="high"></div><p class="center"><small>${esc(p.credit)}</small></p>`:"")+
       `<div class="pir-meta"><span>${esc(pt.place)}</span><span>${esc(pt.century)}</span></div>`+
       `<p>${esc(pt.bio)}</p><h2>${esc(e.labels.history)}</h2>${ex.history.map(h=>`<p>${esc(h)}</p>`).join("")}`+
       `<h2>${esc(e.labels.works)}</h2><p>${esc(ex.works)}</p>`+
@@ -106,13 +107,13 @@ for (const lang of langs){
       {"@context":"https://schema.org","@type":"TouristAttraction","name":pt.name,
        "description":trunc(pt.bio,300),"url":SITE_BASE+lang+"/shrines/"+slugOf(p.id)+"/",
        "geo":{"@type":"GeoCoordinates","latitude":p.lat,"longitude":p.lng},
-       ...(p.img?{"image":p.img}:{})},"pir-"+p.id));
+       ...(p.img?{"image":p.img}:{})},"pir-"+p.id,p.img));
   });
   // tier2
   tier2.shrines.forEach((p,i)=>{
     const pt=tier2.i18n[lang].items[i];
     const body=`<div class="prose"><h1 class="section-title">${esc(pt.name)}</h1>`+
-      (p.img?`<div class="pir-hero"><img src="${p.img}" alt="${esc(pt.name)}" width="960" height="640"></div><p class="center"><small>${esc(pt.name)} — ${esc(p.credit)}</small></p>`:"")+
+      (p.img?`<div class="pir-hero"><img src="${p.img}" alt="${esc(pt.name)}" width="960" height="640" fetchpriority="high"></div><p class="center"><small>${esc(p.credit)}</small></p>`:"")+
       `<div class="pir-meta"><span>${esc(pt.place)}</span><span>${esc(pt.century)}</span></div>`+
       `<p>${esc(pt.bio)}</p><h2>${esc(e.labels.history)}</h2><p>${esc(pt.history)}</p>`+
       `<h2>${esc(d.ui.shrineToday)}</h2><p>${esc(pt.shrine)}</p></div>`;
@@ -120,7 +121,7 @@ for (const lang of langs){
       {"@context":"https://schema.org","@type":"TouristAttraction","name":pt.name,
        "description":trunc(pt.bio,300),"url":SITE_BASE+lang+"/shrines/"+slugOf(p.id)+"/",
        "geo":{"@type":"GeoCoordinates","latitude":p.lat,"longitude":p.lng},
-       ...(p.img?{"image":p.img}:{})},"more-"+p.id));
+       ...(p.img?{"image":p.img}:{})},"more-"+p.id,p.img));
   });
   // packages
   d.packagesText.forEach((p,i)=>{

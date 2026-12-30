@@ -10,7 +10,7 @@ var lastWisdom = wisdomIdx;
 var map = null, mapMarkers = [], chainMap = null, chainMarkers = [], tier2Map = null;
 var sections = ["home","intro","pirs","packages","planner","guide","practical","about","enquire"];
 var aliases = {chain:["pirs","chainSection"],more:["pirs","moreSection"],map:["home","mapTitle"],departures:["packages","departuresBlock"],sources:["about","sourcesBlock"],faq:["about","faqBlock"]};
-var formState = {}, selectedPackage = 0, lightboxList = [], lightboxIdx = 0, lastFocus = null;
+var formState = {}, plannerState = null, selectedPackage = 0, lightboxList = [], lightboxIdx = 0, lastFocus = null;
 function r(){ return REDESIGN[lang]; }
 var galleryFilter = "all";
 
@@ -18,8 +18,12 @@ function t(){ return I18N[lang]; }
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function $(id){ return document.getElementById(id); }
 
+function imgSrcset(url){
+  if (url.indexOf("/960px-")<0) return "";
+  return ' srcset="'+url.replace("/960px-","/480px-")+' 480w, '+url+' 960w" sizes="(max-width:640px) 92vw, 360px"';
+}
 function pirImg(p, i, alt){
-  if (p.img) return '<img src="'+p.img+'" alt="'+esc(alt)+'" loading="lazy" width="960" height="640">';
+  if (p.img) return '<img src="'+p.img+'"'+imgSrcset(p.img)+' alt="'+esc(alt)+'" loading="lazy" decoding="async" width="960" height="640">';
   return '<div class="medallion" role="img" aria-label="'+esc(alt)+'">✦</div>';
 }
 
@@ -57,18 +61,29 @@ function closeMobileNav(){
   $("mainNav").classList.remove("open");
   $("hamburger").setAttribute("aria-expanded","false");
 }
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".nav-item.has-drop")){
+    document.querySelectorAll(".nav-item.open").forEach(function(x){x.classList.remove("open");var b=x.querySelector("button");if(b)b.setAttribute("aria-expanded","false");});
+  }
+});
 $("hamburger").addEventListener("click",function(){
   var open=$("mainNav").classList.toggle("open");
   this.setAttribute("aria-expanded", open?"true":"false");
 });
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){ closeMobileNav();
-    document.querySelectorAll(".nav-item.open").forEach(function(x){x.classList.remove("open");});
+    document.querySelectorAll(".nav-item.open").forEach(function(x){x.classList.remove("open");var b=x.querySelector("button");if(b)b.setAttribute("aria-expanded","false");});
     if(!$("lightbox").hidden) closeLightbox();
   }
   if(!$("lightbox").hidden){
     if(e.key==="ArrowRight") stepLightbox(1);
     if(e.key==="ArrowLeft") stepLightbox(-1);
+    if(e.key==="Tab"){
+      var btns=[$("lightboxClose"),$("lightboxPrev"),$("lightboxNext")];
+      var i=btns.indexOf(document.activeElement);
+      e.preventDefault();
+      btns[(i+(e.shiftKey?-1:1)+btns.length)%btns.length].focus();
+    }
   }
 });
 
@@ -103,10 +118,10 @@ function renderHome(){
     a.addEventListener("blur",function(){ highlightMarker(+a.dataset.pir,false); });
   });
   $("mapLegend").innerHTML =
-    '<span>● '+esc(u.legendPir)+'</span><span>● '+esc(u.legendTown)+'</span><span>- - '+esc(u.legendRoute)+'</span>';
+    '<span>● '+esc(u.legendPir)+'</span><span>● '+esc(u.legendTown)+'</span><span>— '+esc(u.legendRoute)+'</span>';
   $("routeLegs").innerHTML = SITE.legs.map(function(leg,i){
     return '<span>'+(i+1)+' → '+(i+2)+': ~'+leg.km+' km · ~'+leg.min+' min</span>';
-  }).join("");
+  }).join("")+'<span><b>Σ ~181 km · ~3 h 24 min</b></span>';
   $("meetTitle").textContent = r().meetTitle;
   $("homePirs").innerHTML = SITE.pirs.slice(0,7).map(function(p,i){ return pirCard(p,i); }).join("");
   $("homePackagesTitle").textContent = u.homePackagesTitle;
@@ -123,10 +138,11 @@ function renderHome(){
   $("stripCta").textContent = u.stripCta;
   $("photoStrip").innerHTML = SITE.gallery.slice(0,8).map(function(g,gi){
     var cap = galleryCaption(g);
-    return '<figure data-gallery="'+gi+'" tabindex="0" role="button" aria-label="'+esc(cap)+'"><img src="'+g.img+'" alt="'+esc(cap)+'" loading="lazy" width="960" height="640"><figcaption>'+esc(cap)+'<br>'+esc(g.credit)+'</figcaption></figure>';
+    return '<figure data-gallery="'+gi+'" tabindex="0" role="button" aria-label="'+esc(cap)+'"><img src="'+g.img+'"'+imgSrcset(g.img)+' alt="'+esc(cap)+'" loading="lazy" decoding="async" width="960" height="640"><figcaption>'+esc(cap)+'<br>'+esc(g.credit)+'</figcaption></figure>';
   }).join("");
   document.querySelectorAll("#photoStrip figure").forEach(function(f){
     f.addEventListener("click",function(){ openLightbox(SITE.gallery[+f.dataset.gallery]); });
+    f.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openLightbox(SITE.gallery[+f.dataset.gallery]); } });
   });
   $("homeFaq").innerHTML = '<h2 class="section-title">'+esc(r().faqTitle)+'</h2>'+
     t().about.faq.slice(0,4).map(function(f){ return "<h3>"+esc(f[0])+"</h3><p>"+esc(f[1])+"</p>"; }).join("")+
@@ -178,8 +194,44 @@ $("wisdomBtn").addEventListener("click",function(){
   wisdomIdx = n; lastWisdom = n; renderWisdom();
 });
 
+var leafletLoading=false, leafletQueue=[];
+function ensureLeaflet(cb){
+  if (typeof L!=="undefined"){ cb(true); return; }
+  leafletQueue.push(cb);
+  if (leafletLoading) return; leafletLoading=true;
+  var css=document.createElement("link"); css.rel="stylesheet";
+  css.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"; document.head.appendChild(css);
+  var js=document.createElement("script"); js.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+  js.onload=function(){ leafletQueue.splice(0).forEach(function(f){f(true);}); };
+  js.onerror=function(){ leafletLoading=false; leafletQueue.splice(0).forEach(function(f){f(false);}); };
+  document.head.appendChild(js);
+}
+var routesLoading=false, routesQueue=[];
+function ensureRoutes(cb){
+  if (window.ROUTES){ cb(true); return; }
+  routesQueue.push(cb);
+  if (routesLoading) return; routesLoading=true;
+  var js=document.createElement("script"); js.src="assets/routes.js";
+  js.onload=function(){ routesQueue.splice(0).forEach(function(f){f(true);}); };
+  js.onerror=function(){ routesLoading=false; routesQueue.splice(0).forEach(function(f){f(false);}); };
+  document.head.appendChild(js);
+}
+function drawRoute(m,circuit,fallbackPts){
+  if (window.ROUTES && ROUTES.circuits[circuit]){
+    ROUTES.circuits[circuit].legs.forEach(function(leg){
+      L.polyline(leg.geometry,{color:"#103F3A",weight:3,opacity:.85,dashArray:leg.schematic?"6 8":null}).addTo(m);
+    });
+  } else if (fallbackPts) {
+    L.polyline(fallbackPts,{color:"#103F3A",weight:3,dashArray:"6 8"}).addTo(m);
+  }
+}
+function mapFallback(id){
+  var el=$(id); if(el && !el.dataset.fallback){ el.dataset.fallback="1";
+    el.innerHTML='<p class="section-lede" style="padding:40px 16px">'+esc({en:"Map unavailable right now — please use the route list and directions links.",id:"Peta tidak tersedia saat ini — gunakan daftar rute dan tautan arah.",tr:"Harita şu anda kullanılamıyor — lütfen rota listesini ve yol tarifi bağlantılarını kullanın.",ru:"Карта сейчас недоступна — воспользуйтесь списком маршрута и ссылками на маршруты.",uz:"Xarita hozir mavjud emas — yöl röyxati va yönaliş havolalaridan foydalaning."}[lang])+'</p>'; }
+}
 function initMap(){
-  if (map || typeof L==="undefined") return;
+  if (map) return;
+  if (typeof L==="undefined"){ ensureLeaflet(function(ok){ if(ok) initMap(); else mapFallback("map"); }); return; }
   $("map").innerHTML = "";
   map = L.map("map",{scrollWheelZoom:false, tap:true});
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
@@ -187,7 +239,7 @@ function initMap(){
     maxZoom:18
   }).addTo(map);
   var pts = SITE.pirs.slice(0,7).map(function(p){ return [p.lat,p.lng]; });
-  L.polyline(pts,{color:"#103F3A",weight:3,dashArray:"6 8"}).addTo(map);
+  ensureRoutes(function(){ drawRoute(map,"seven",pts); });
   map._ypzBounds = L.latLngBounds(pts.concat([[SITE.bukhara.lat,SITE.bukhara.lng]])).pad(0.12);
   renderMapTools();
   renderMarkers();
@@ -268,7 +320,8 @@ function renderPirs(){
     }).join("")+"</div>"+renderTier2();
 }
 function initChainMap(){
-  if (chainMap || typeof L==="undefined" || !$("chainMap")) return;
+  if (chainMap || !$("chainMap")) return;
+  if (typeof L==="undefined"){ ensureLeaflet(function(ok){ if(ok) initChainMap(); else mapFallback("chainMap"); }); return; }
   $("chainMap").innerHTML = "";
   chainMap = L.map("chainMap",{scrollWheelZoom:false, tap:true});
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
@@ -282,6 +335,7 @@ function initChainMap(){
     m.bindPopup(popupHtml(i,p));
     chainMarkers.push(m);
   });
+  ensureRoutes(function(){ drawRoute(chainMap,"chain",pts); });
   chainMap.fitBounds(L.latLngBounds(pts).pad(0.15));
 }
 
@@ -301,7 +355,8 @@ function renderTier2(){
     T.shrines.map(function(p,i){ return '<span><a href="#more-'+p.id+'">'+esc(T.i18n[lang].items[i].name)+'</a>'+(p.approx?' ('+esc(u.approxNote)+')':'')+'</span>'; }).join("")+"</div>";
 }
 function initTier2Map(){
-  var T=tier2(); if(!T || tier2Map || typeof L==="undefined" || !$("tier2Map")) return;
+  var T=tier2(); if(!T || tier2Map || !$("tier2Map")) return;
+  if (typeof L==="undefined"){ ensureLeaflet(function(ok){ if(ok) initTier2Map(); else mapFallback("tier2Map"); }); return; }
   $("tier2Map").innerHTML="";
   tier2Map=L.map("tier2Map",{scrollWheelZoom:false,tap:true});
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:18}).addTo(tier2Map);
@@ -334,7 +389,7 @@ function pirPhotos(p,idx){
   return '<h3>'+esc(enrich().labels.photos)+'</h3><div class="gallery-grid pir-photos">'+
     photos.map(function(ph){
       var cap = t().pirText[idx].name+" — "+t().pirText[idx].place;
-      return '<figure><img src="'+ph.img+'" alt="'+esc(cap)+'" loading="lazy"><figcaption>'+esc(cap)+"<br>"+esc(ph.credit)+"</figcaption></figure>";
+      return '<figure><img src="'+ph.img+'"'+imgSrcset(ph.img)+' alt="'+esc(cap)+'" loading="lazy" decoding="async" width="960" height="640"><figcaption>'+esc(cap)+"<br>"+esc(ph.credit)+"</figcaption></figure>";
     }).join("")+"</div>";
 }
 function tocHtml(){
@@ -362,8 +417,8 @@ function renderPirDetail(idx){
     '<h3 id="sec-works">'+esc(enrich().labels.works)+'</h3><p>'+esc(enrich().pirExtra[idx].works)+'</p>'+
     '<h3 id="sec-sayings">'+esc(enrich().labels.sayings)+'</h3>'+(enrich().pirExtra[idx].sayings.length ? enrich().pirExtra[idx].sayings.map(function(sy){return '<blockquote class="saying">“'+esc(sy.text)+'”<footer>'+esc(sy.note)+'</footer></blockquote>';}).join("") : '<p>'+esc(CHAIN.i18n[lang].labels.noSaying)+'</p>')+
     pirPhotos(p,idx)+
-    '<h3>'+esc(u.shrineToday)+'</h3><p>'+esc(pt.shrine)+'</p>'+
-    '<h3>'+esc(u.ziyaratHere)+' · '+esc(u.adab)+'</h3><p>'+esc(t().guide.paras[1])+'</p>'+
+    '<h3 id="sec-shrine">'+esc(u.shrineToday)+'</h3><p>'+esc(pt.shrine)+'</p>'+
+    '<h3 id="sec-adab">'+esc(u.ziyaratHere)+' · '+esc(u.adab)+'</h3><p>'+esc(t().guide.paras[1])+'</p>'+
     '<h3 id="sec-packages">'+esc(u.packagesIncluding)+'</h3><ul>'+
     t().packagesText.filter(function(pk,pi){ return idx<7 || pi===3 || (idx===8 && pi===2); }).map(function(pk){ return '<li><a href="#packages">'+esc(pk.name)+'</a> — '+esc(pk.priceRows[0][1])+'</li>'; }).join("")+
     '</ul><h3 id="sec-refs">'+esc(r().references)+'</h3><ul class="sources">'+enrich().sources.slice(0,4).map(function(src){return '<li>'+esc(src)+'</li>';}).join("")+'</ul><p><a href="#sources">'+esc(r().navGroups[5][1][1][0])+' →</a></p>'+
@@ -409,10 +464,10 @@ function renderPlanner(){
   }
   $("planner").innerHTML='<h2 class="section-title">'+esc(R.plannerTitle)+'</h2><p class="section-lede">'+esc(R.plannerLede)+'</p>'+
     '<form class="planner-form" id="plannerForm">'+
-    sel("arrival",R.pArrival,R.pArrivalOpts,0)+
-    '<label for="pl-days">'+esc(R.pDays)+'</label><input id="pl-days" type="number" min="1" max="30" value="3" required>'+
-    '<label for="pl-group">'+esc(R.pGroup)+'</label><input id="pl-group" type="number" min="1" step="1" value="2" required>'+
-    sel("style",R.pStyle,R.pStyleOpts,2)+sel("mobility",R.pMobility,R.pMobilityOpts,0)+sel("lang",R.pLang,R.pLangOpts,0)+
+    sel("arrival",R.pArrival,R.pArrivalOpts,plannerState?plannerState.arrival:0)+
+    '<label for="pl-days">'+esc(R.pDays)+'</label><input id="pl-days" type="number" min="1" max="30" value="'+(plannerState?plannerState.days:3)+'" required>'+
+    '<label for="pl-group">'+esc(R.pGroup)+'</label><input id="pl-group" type="number" min="1" step="1" value="'+(plannerState?plannerState.group:2)+'" required>'+
+    sel("style",R.pStyle,R.pStyleOpts,plannerState?plannerState.style:2)+sel("mobility",R.pMobility,R.pMobilityOpts,plannerState?plannerState.mobility:0)+sel("lang",R.pLang,R.pLangOpts,plannerState?plannerState.lang:0)+
     '<p class="form-error" id="plannerError" role="alert"></p>'+
     '<p class="center"><button class="btn btn-primary" type="submit">'+esc(R.pFind)+'</button></p></form>'+
     '<div class="planner-result" id="plannerResult"></div>';
@@ -423,6 +478,7 @@ function renderPlanner(){
       $("plannerError").textContent=R.formGroupError; return;
     }
     $("plannerError").textContent="";
+    plannerState={arrival:+$("pl-arrival").value,days:days,group:group,style:+$("pl-style").value,mobility:+$("pl-mobility").value,lang:+$("pl-lang").value};
     var idx = days<=1?0 : days<=4?1 : days<=8?2 : 3;
     var p=t().packagesText[idx];
     selectedPackage=idx; formState.package=idx; formState.group=String(group);
@@ -458,11 +514,11 @@ function renderGallery(){
   }
   $("gallery").innerHTML = '<h2 class="section-title">'+esc(u.galleryTitle)+'</h2><p class="section-lede">'+esc(u.galleryLede)+'</p>'+
     '<div class="gallery-filters">'+filters.map(function(f){
-      return '<button data-filter="'+f+'" class="'+(galleryFilter===f?"active":"")+'">'+esc(u.filters[f])+"</button>";
+      return '<button data-filter="'+f+'" aria-pressed="'+(galleryFilter===f)+'" class="'+(galleryFilter===f?"active":"")+'">'+esc(u.filters[f])+"</button>";
     }).join("")+'</div><div class="gallery-grid">'+
     items.map(function(g){
       var gi = SITE.gallery.indexOf(g), cap = galleryCaption(g);
-      return '<figure data-gallery="'+gi+'"><img src="'+g.img+'" alt="'+esc(cap)+'" loading="lazy"><figcaption>'+esc(cap)+"<br>"+esc(g.credit)+"</figcaption></figure>";
+      return '<figure data-gallery="'+gi+'" tabindex="0" role="button" aria-label="'+esc(cap)+'"><img src="'+g.img+'"'+imgSrcset(g.img)+' alt="'+esc(cap)+'" loading="lazy" decoding="async" width="960" height="640"><figcaption>'+esc(cap)+"<br>"+esc(g.credit)+"</figcaption></figure>";
     }).join("")+medallions+"</div>";
   document.querySelectorAll(".gallery-filters button").forEach(function(b){
     b.addEventListener("click",function(){ galleryFilter=b.dataset.filter; renderGallery(); });
@@ -524,6 +580,7 @@ function captureForm(){
   });
   var pkg=$("f-package"); if(pkg) formState.package=+pkg.value;
   var pr=$("f-privacy"); if(pr) formState.privacy=pr.checked;
+  if($("pl-days")) plannerState={arrival:+$("pl-arrival").value,days:$("pl-days").value,group:$("pl-group").value,style:+$("pl-style").value,mobility:+$("pl-mobility").value,lang:+$("pl-lang").value};
 }
 function renderEnquire(){
   var u = t().ui, R=r();
@@ -537,7 +594,7 @@ function renderEnquire(){
   }
   function sel(id,label,opts){
     return '<label for="f-'+id+'">'+esc(label)+'</label><select id="f-'+id+'">'+
-      opts.map(function(o){ return '<option'+(formState[id]===o?" selected":"")+'>'+esc(o)+'</option>'; }).join("")+'</select>';
+      opts.map(function(o,i){ return '<option value="'+i+'"'+(String(formState[id])===String(i)?" selected":"")+'>'+esc(o)+'</option>'; }).join("")+'</select>';
   }
   $("enquire").innerHTML = '<h2 class="section-title">'+esc(u.enquireTitle)+'</h2><p class="section-lede">'+esc(R.contactText)+'</p>'+
     '<form class="enquiry" id="enquiryForm" novalidate>'+
@@ -575,9 +632,9 @@ function renderEnquire(){
     var pkgName=$("f-package").options[$("f-package").selectedIndex].text;
     var lines=["Yetti Pir Ziyarat — "+u.enquireTitle,
       u.fName+": "+v("name"),u.fCountry+": "+v("country"),u.fContact+": "+v("contact"),
-      R.formLang+": "+$("f-langpref").value,u.fPackage+": "+pkgName,u.fDates+": "+v("dates"),
-      u.fGroup+": "+v("group"),R.formAccom+": "+$("f-accom").value,
-      R.formMobility+": "+$("f-mobility").value,u.fMessage+": "+v("message")];
+      R.formLang+": "+$("f-langpref").options[$("f-langpref").selectedIndex].text,u.fPackage+": "+pkgName,u.fDates+": "+v("dates"),
+      u.fGroup+": "+v("group"),R.formAccom+": "+$("f-accom").options[$("f-accom").selectedIndex].text,
+      R.formMobility+": "+$("f-mobility").options[$("f-mobility").selectedIndex].text,u.fMessage+": "+v("message")];
     var text=lines.join("\n");
     $("summaryText").value=text;
     var mb=$("mailtoBtn");
@@ -624,7 +681,7 @@ function route(){
   if(aliases[hash]){ target=aliases[hash][0]; scrollId=aliases[hash][1]; }
   else if(hash.indexOf("more-")===0 && tier2()){
     var midx=tier2().shrines.findIndex(function(p){ return p.id===hash.slice(5); });
-    if(midx>=0){ renderTier2Detail(midx); target="pir-detail"; }
+    if(midx>=0){ renderTier2Detail(midx); target="pir-detail"; document.title=tier2().i18n[lang].items[midx].name+" — Yetti Pir Ziyarat"; }
   } else if(hash.indexOf("pir-")===0){
     var idx=SITE.pirs.findIndex(function(p){ return p.id===hash.slice(4); });
     if(idx>=0){ renderPirDetail(idx); bindToc(); target="pir-detail";

@@ -151,6 +151,26 @@ const seoSample = fs.readFileSync(path.join(root,"en","shrines","bahauddin-naqsh
 ok(seoSample.includes('rel="canonical"') && seoSample.includes('hreflang="x-default"') && seoSample.includes("TouristAttraction"), "seo canonical/hreflang/JSON-LD present");
 ok(!/aggregateRating|"ratingValue"/.test(seoSample), "no fake ratings in structured data");
 
+// --- phase 2 invariants ---
+const routesSrc = fs.readFileSync(path.join(root,"assets/routes.js"),"utf8");
+const ROUTES = eval(routesSrc.replace("window.ROUTES","ROUTES_TMP") + "\n;ROUTES_TMP");
+ok(ROUTES.circuits.seven.legs.length===8 && ROUTES.circuits.chain.legs.length===8, "road routes: 8+8 legs");
+ok(Math.abs(ROUTES.circuits.seven.totalKm-181.2)<0.2 && ROUTES.circuits.seven.legs.every(l=>!l.schematic && l.geometry.length>5), "seven circuit road geometry, 181.2 km");
+ok(ROUTES.attribution.includes("OpenStreetMap") && ROUTES.attribution.includes("OSRM"), "route attribution present");
+ok(appSrc.includes("ensureLeaflet") && appSrc.includes("ensureRoutes") && appSrc.includes("mapFallback"), "lazy leaflet/routes + map fallback");
+["sec-bio","sec-history","sec-works","sec-sayings","sec-shrine","sec-adab","sec-packages","sec-refs"].forEach(id=>
+  ok(appSrc.includes('id="'+id+'"'), "pir TOC target exists: "+id));
+const cssSrc = fs.readFileSync(path.join(root,"assets/style.css"),"utf8");
+ok(cssSrc.includes("@media(max-width:1024px)"), "hamburger breakpoint 1024px (nav fits all languages)");
+ok(!cssSrc.includes(":focus-within .dropdown") && !cssSrc.includes(":hover .dropdown"), "dropdown single-state visibility");
+const uzVals=[];(function walkUz(o){if(typeof o==="string")uzVals.push(o);else if(o&&typeof o==="object")Object.values(o).forEach(walkUz);})(I18N.uz);
+ok(!/sh|ch/i.test(uzVals.join(" ").replace(/Khwaja|Charkhi/g,"")), "uzbek I18N latest orthography (ÖĞŞÇ)");
+ok(!JSON.stringify(CHAIN.i18n.uz).includes("tartışmalı"), "no Turkish tartışmalı in Uzbek chain");
+ok(!/Tours are delivered with a licensed|Туры проводятся с лицензированным|Perjalanan diselenggarakan bersama operator lokal berizin;|gerçekleştirilir; operatör|gerçekleştirilir; bilgiler/.test(allText), "operator claim conditional until verified");
+const indexSrc = fs.readFileSync(path.join(root,"index.html"),"utf8");
+ok(!indexSrc.includes("assets/places.js") && !indexSrc.includes("unpkg.com/leaflet"), "places/leaflet not render-blocking in index");
+ok(indexSrc.includes('rel="preload" as="image"'), "hero image preload");
+
 let total=0;
 (function walk(d){ fs.readdirSync(d,{withFileTypes:true}).forEach(e=>{
   const p=path.join(d,e.name);

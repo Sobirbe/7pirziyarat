@@ -5,7 +5,7 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:"Source Sans 3",Inter,system-ui,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;font-size:17.5px;color:var(--charcoal);background:var(--ivory);line-height:1.65}
 h1,h2,h3{font-family:"Cormorant Garamond",Lora,Georgia,"Noto Serif",serif;color:var(--emerald);line-height:1.2}
 a{color:var(--turquoise)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+:focus-visible{outline:3px solid var(--turquoise);outline-offset:2px;border-radius:4px}
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--emerald);color:#fff;padding:10px 16px;z-index:3000}
 .skip-link:focus{left:8px;top:8px}
 .site-header{position:sticky;top:0;z-index:1500;background:rgba(250,247,240,.98);border-bottom:1px solid var(--border);box-shadow:0 1px 8px rgba(16,63,58,.06)}
@@ -26,8 +26,7 @@ a{color:var(--turquoise)}
 .dropdown{display:none;position:absolute;top:100%;left:0;min-width:240px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 30px rgba(16,63,58,.16);padding:8px;z-index:1600}
 .dropdown a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--charcoal);min-height:44px}
 .dropdown a:hover,.dropdown a:focus{background:var(--sand)}
-.nav-item.open .dropdown,.nav-item:focus-within .dropdown{display:block}
-@media(hover:hover){.nav-item:hover .dropdown{display:block}}
+.nav-item.open .dropdown{display:block}
 main{max-width:1180px;margin:0 auto;padding:0 16px 40px}
 .page-section{display:none;padding-top:18px}
 .page-section.visible{display:block}
@@ -143,7 +142,7 @@ details.day summary{cursor:pointer;font-weight:600;color:var(--emerald);min-heig
 .lightbox-close{position:absolute;top:12px;right:18px;background:none;border:none;color:#fff;font-size:2.4rem;cursor:pointer;min-width:52px;min-height:52px}
 .lightbox-prev,.lightbox-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);border:none;color:#fff;font-size:2.2rem;cursor:pointer;min-width:52px;min-height:64px;border-radius:12px}
 .lightbox-prev{left:10px}.lightbox-next{right:10px}
-@media(max-width:900px){
+@media(max-width:1024px){
  .route-layout{grid-template-columns:1fr}
  .editorial{grid-template-columns:1fr}
  .hamburger{display:block}

@@ -113,3 +113,35 @@ revert, it is a mechanical pass over data/enrich/chain/redesign + SEO regenerati
 - **Commercial tourism operations**: not ready — no verified contact channel,
   operator, licence, confirmed prices/dates or payment route yet. The site
   states this honestly and takes no bookings or payments.
+
+## Phase 2 (2026-12-30, local checkpoint — not yet pushed)
+- **Road routes**: OSRM one-off precompute (2 requests, attributed) cached in
+  `assets/routes.js` (25.9 KB, lazy-loaded with Leaflet). Seven Pirs circuit
+  Bukhara→silsila→Bukhara 181.2 km / 204 min; Golden Chain circuit 1,247.6 km /
+  1,141 min; all 16 legs road geometry, no schematic legs; free-flow estimates
+  labelled; attribution © OpenStreetMap contributors (ODbL), routing OSRM/FOSSGIS.
+  Displayed legs aligned to OSRM. Caveat: demo-server terms fit one-off
+  attributed precompute; self-host/permission if routes become core/paid or
+  need regular refresh; never live per-visitor OSRM calls.
+- **QA fixes**: operator claim softened to future/conditional in 5 languages
+  (no operator verified yet); hamburger breakpoint 900→1024px (nav overflow
+  901–990px in id/tr/ru/uz); Uzbek ÖĞŞÇ guard extended to I18N.uz + Turkish
+  "tartışmalı"→"bahsli" in Uzbek chain; pir TOC sec-shrine/sec-adab ids;
+  gallery/strip keyboard access + lightbox focus trap; dropdown single-state
+  ARIA; enquiry selects + planner preserved across language switch; map CDN
+  failure fallback note; tier-2 document.title; focus outline turquoise.
+  SEO pages: sibling footer nav, per-shrine og:image, fetchpriority, 44px
+  language targets. Live QA: all pages/assets 200, sitemap 151, real 404;
+  headless Chromium widths 320–1440 no overflow (external tiles/photos
+  tunnel-blocked in that browser — verify live after push).
+- **Performance measured**: initial local payload 424,249 B raw / 137,962 B
+  gzip before → 425,382 / 138,734 after (app fixes added bytes), but Leaflet
+  CSS+JS and places.js removed from initial load (lazy on map route), routes.js
+  lazy, scripts deferred, hero preloaded, editorial image 960→640px, srcset
+  480/960 + decoding async on cards/gallery, full-resolution originals → 960px
+  thumbs. No Lighthouse (not installed) — no scores claimed. Biggest remaining
+  win: per-language data split (~85–95 KB gzip est.), deferred as risky.
+- **Imkanagiy pin**: still approximate 39.12633,66.98982 — Nominatim/Overpass
+  found no building-level record; mosque node 154 m SSW may be the 1895
+  register object, moving the pin would be guessing. Needs ground GPS.
+- Checker: 279 checks, ALL PASSED. Uzbek ÖĞŞÇ confirmed by owner 2026-12-30.
