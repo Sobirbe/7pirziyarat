@@ -1,6 +1,6 @@
 # Yetti Pir Ziyarat
 
-A specialist Naqshbandi pilgrimage website for foreign visitors to Uzbekistan, centred on the Seven Pirs of Bukhara: Abdulkhaliq Ghijduvani, Muhammad Arif Riwgari, Mahmud Anjir Faghnawi, Ali Ramitani, Muhammad Baba Sammasi, Sayyid Amir Kulal and Bahauddin Naqshband.
+A specialist Naqshbandi pilgrimage website for foreign visitors to Uzbekistan, centred on the Seven Pirs of Bukhara, extended to the twelve Golden Chain shrines in Uzbekistan (plus Attar in Denov, Ahrar in Samarkand, Zohid in Oltinsoy, Darvesh Muhammad and Imkanagiy in Kitob) and a curated tier of more Naqshbandi shrines beyond the chain.
 
 Static site, no build step. Five languages — English, Bahasa (Indonesian/Malay), Turkish, Russian and Uzbek (latest Latin orthography Ö Ğ Ş Ç) — with an introduction to the Naqshbandi path, a dedicated page per pir, a Leaflet/OpenStreetMap tourist map with numbered clickable shrine pins, indicative packages, a ziyarat guide, practical information, a credited photo gallery, a rotating "Today's wisdom" bar, and an enquiry form that prepares a copyable/email-ready summary (no backend yet).
 
@@ -21,8 +21,9 @@ Repository **Settings → Pages → Build and deployment → Source: Deploy from
 - `index.html` — page shell, SEO/OG meta
 - `assets/style.css` — styling (warm sand / turquoise / deep green)
 - `assets/data.js` — all content in five languages, pir/package/gallery data
-- `assets/app.js` — rendering, routing, map, wisdom rotation, gallery lightbox, enquiry form
-- `check.js` — verifies language-dictionary parity, seven pirs, three packages, credits, no invented licence/reviews, file presence and size
+- `assets/chain.js` — five extra Golden Chain shrines, 12-vs-13 count note, Golden Chain package, tier-2 shrines; merged into the data at load
+- `assets/app.js` — rendering, routing, maps, wisdom rotation, gallery lightbox, enquiry form
+- `check.js` — verifies language-dictionary parity, twelve shrines, four packages, tier-2 shrines, credits, no invented licence/reviews, file presence and size
 
 ## Honesty rules built in
 
@@ -62,3 +63,21 @@ Map tiles © OpenStreetMap contributors.
 - Sayings are reported sayings from named later sources, not verbatim records;
   contested dates are flagged on the pir pages and timeline.
 - Shrines still without a licensed Commons photograph (Faghnawi, Ramitani, Sammasi) keep the medallion placeholder — no substitute images.
+
+## Golden Chain extension (2026-12-30)
+
+- "Beyond the Seven Pirs" section: shrines 8–12 with cards, dedicated pages,
+  second map (pins 8–12), timeline extended with the Ya'qub Charkhi
+  (Tajikistan) gap, and a 10-day "Golden Chain — 12 shrines" indicative package.
+- Count stated honestly: 12 main-chain masters buried in Uzbekistan;
+  Maxdumi A'zam at Dahbed is a 13th famous shrine from the Dahbediya branch.
+  No official "12 sites" list is claimed. Muhammad Zohid's Oltinsoy shrine is
+  labelled local tradition — many chain sources place his tomb at Vakhsh,
+  Tajikistan.
+- Ahrar uses the existing credited Commons photo; Attar, Zohid, Darvesh
+  Muhammad and Imkanagiy keep medallions with "view photo at source" links.
+- Tier 2 "More Naqshbandi shrines" (not silsila-numbered): Muhammad Parsa
+  madrasa/symbolic tomb in Bukhara (he is buried in Medina — stated on site),
+  Chor Bakr Juybari necropolis, Maxdumi A'zam Dahbed (13th/branch), and Sufi
+  Olloyor at Katta Vaxshuvor. Sayfiddin Bakharzi was researched and dropped:
+  Kubrawiyya, pre-Naqshbandi. Add-on days noted on Packages.
